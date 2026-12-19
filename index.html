@@ -3,360 +3,297 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ececec">
-<title>Dashboard | Restaurant Pro</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="theme-color" content="#123b35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Restaurant Pro | Aimal Khan</title>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e4e5e8;--shell:#efefef;--card:#fff;--ink:#111;--mut:#7b7f84;--g:#148553;--gd:#0e6b42;--gl:#8bbfa5;--gp:#e3f3ea;--red:#c9482f;--line:#ececec}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{font-family:Urbanist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding:16px;min-height:100vh}
+:root{--bg:#e4e5e8;--sh:#efefef;--card:#fff;--mut:#7b7f84;--g:#148553;--gd:#0e6b42;--gl:#8bbfa5;--dk:#123b35;--red:#c9482f;--amb:#c98a14}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Urbanist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#111;padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-.shell{max-width:1180px;margin:0 auto;background:var(--shell);border-radius:28px;padding:18px}
-/* top bar */
-.top{background:var(--card);border-radius:40px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:21px;color:var(--gd);white-space:nowrap}
-.logo{width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:16px}
-.nav{display:flex;gap:2px;background:var(--shell);padding:6px;border-radius:30px;overflow-x:auto}
-.nav button{padding:9px 18px;border-radius:24px;font-size:15px;color:#444;white-space:nowrap}
-.nav button.on{background:#fff;color:#000;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.me{display:flex;align-items:center;gap:8px}
-.me img,.me .av{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700}
-.circ{width:40px;height:40px;border-radius:50%;background:var(--shell);display:grid;place-items:center;font-size:16px}
-/* welcome row */
-.hello{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 8px 20px 70px}
-.hello h1{margin:0;font-size:40px;font-weight:500;letter-spacing:-.5px}
-.hello h1 span{color:var(--mut)}
+.shell{max-width:1180px;margin:0 auto;background:var(--sh);border-radius:28px;padding:16px}
+.top{background:#fff;border-radius:40px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;color:var(--gd);white-space:nowrap}
+.logo{width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center}
+.nav{display:flex;gap:2px;background:var(--sh);padding:5px;border-radius:30px}
+.nav a{padding:9px 14px;border-radius:24px;font-size:14px;color:#444;text-decoration:none;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.nav a.on{background:#fff;color:#000;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.nav a i{font-style:normal;display:none}
+.out{padding:9px 16px;border-radius:30px;background:var(--sh);font-size:14px}
+.pg{margin-top:20px}
+.hello{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 6px 18px}
+.hello h1{margin:0;font-size:36px;font-weight:500;letter-spacing:-.5px}.hello h1 span{color:var(--mut)}
 .pills{display:flex;gap:10px;flex-wrap:wrap}
-.pill{background:#fff;border-radius:30px;padding:12px 18px;font-size:15px;display:flex;align-items:center;gap:8px}
-.pill select{border:0;background:transparent;font:inherit;outline:none;cursor:pointer}
-/* layout */
-.body{display:flex;gap:14px}
-.rail{display:flex;flex-direction:column;justify-content:space-between;width:54px;flex:none}
-.rail div{background:#fff;border-radius:30px;padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:6px}
-.rail button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:17px;color:#444}
-.rail button.on{background:var(--g);color:#fff}
-.grid{flex:1;display:grid;gap:14px;grid-template-columns:1fr 1.55fr 1fr;grid-template-areas:"a c g" "w c k" "t t k";min-width:0}
-.card{background:var(--card);border-radius:26px;padding:20px;min-width:0}
-.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.hd h3{margin:0;font-size:17px;font-weight:600}
-.hd small{color:var(--mut);font-size:13px}
-.arrow{width:38px;height:38px;border-radius:50%;background:var(--shell);display:grid;place-items:center;font-size:15px;flex:none}
-.badge{background:var(--g);color:#fff;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
-.badge.neg{background:var(--red)}
-/* big green card */
+.pill{background:#fff;border-radius:30px;padding:11px 18px;font-size:15px;display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
+.pill select,.pill input{border:0;background:transparent;font:inherit;outline:none}
+.pill.dk{background:var(--g);color:#fff}.pill.warn{background:#fdeae5;color:var(--red)}
+.grid{display:grid;gap:14px;grid-template-columns:1fr 1.55fr 1fr;grid-template-areas:"a c g" "w c k" "t t k"}
+.card{background:#fff;border-radius:26px;padding:20px;min-width:0}
 .a{grid-area:a}.c{grid-area:c}.g{grid-area:g}.w{grid-area:w}.k{grid-area:k}.t{grid-area:t}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.hd h3{margin:0;font-size:17px;font-weight:600}.hd small{color:var(--mut);font-size:13px}
+.arrow{width:38px;height:38px;border-radius:50%;background:var(--sh);display:grid;place-items:center;font-size:15px;flex:none}
+.badge{background:var(--g);color:#fff;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}.badge.neg{background:var(--red)}
 .big{background:var(--g);color:#fff;border-radius:20px;padding:20px;margin-top:14px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
-.big small{opacity:.8;font-size:13px}
-.big .amt{font-size:34px;font-weight:600;margin:4px 0}
-.big .row{display:flex;justify-content:space-between;font-size:13px;opacity:.9;gap:8px;flex-wrap:wrap}
-.w{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.w small{color:var(--mut);font-size:13px}
-.w b{display:block;font-size:26px;font-weight:600;margin-top:2px}
-/* bar chart */
-.seg{display:flex;background:var(--shell);border-radius:30px;padding:4px}
-.seg button{padding:8px 16px;border-radius:24px;font-size:14px;color:#555}
-.seg button.on{background:var(--g);color:#fff}
-.bchart{display:flex;gap:10px;align-items:flex-end;height:290px;margin-top:20px;padding-left:34px;position:relative}
+.big small{opacity:.8;font-size:13px}.big .amt{font-size:32px;font-weight:600;margin:4px 0}.big .row{display:flex;justify-content:space-between;font-size:13px;gap:8px;flex-wrap:wrap}
+.w{display:flex;justify-content:space-between;align-items:center;gap:10px}.w small{color:var(--mut);font-size:13px}.w b{display:block;font-size:25px;font-weight:600}
+.seg{display:flex;background:var(--sh);border-radius:30px;padding:4px}.seg button{padding:8px 16px;border-radius:24px;font-size:14px;color:#555}.seg button.on{background:var(--g);color:#fff}
+.bchart{display:flex;gap:10px;height:280px;margin-top:20px;padding-left:34px;position:relative}
 .axis{position:absolute;left:0;top:0;bottom:26px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:var(--mut)}
-.gl{position:absolute;left:34px;right:0;border-top:1px dashed #ddd}
-.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;cursor:pointer;z-index:1}
+.grids{position:absolute;left:34px;right:0;top:6px;bottom:26px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}.grids i{border-top:1px dashed #ddd}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;cursor:pointer;position:relative;z-index:1}
 .stack{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;position:relative}
-.bar{width:100%;max-width:52px;border-radius:30px;background:var(--gl);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.25) 0 2px,transparent 2px 7px);min-height:14px;transition:height .3s}
+.bar{width:100%;max-width:52px;border-radius:30px;background:var(--gl) repeating-linear-gradient(135deg,rgba(255,255,255,.25) 0 2px,transparent 2px 7px);min-height:14px}
 .col.on .bar{background-color:var(--gd)}
-.col span{font-size:12px;color:var(--mut);height:26px;display:flex;align-items:flex-end;padding-bottom:2px}
-.tip{position:absolute;bottom:calc(var(--h) + 6px);display:none;flex-direction:column;align-items:center;gap:3px;z-index:3}
-.col.on .tip{display:flex}
+.col span{font-size:12px;color:var(--mut);height:26px;display:flex;align-items:flex-end}
+.tip{position:absolute;bottom:calc(var(--h) + 6px);display:none;flex-direction:column;align-items:center;gap:3px;z-index:3}.col.on .tip{display:flex}
 .tip i{width:12px;height:12px;border-radius:50%;background:var(--g);border:3px solid #fff;outline:1px solid var(--g)}
-/* area */
-.big2{text-align:center;margin-top:8px;font-size:12px;color:var(--mut)}
-.big2 b{display:block;font-size:30px;color:#000;font-weight:600}
-.big2 b em{font-style:normal;color:var(--mut)}
-.area{margin:6px -20px 0;height:120px}
-.area svg{width:100%;height:100%;display:block}
-.sr{display:flex;justify-content:center;gap:0;margin-top:-18px;position:relative}
-.sr div{display:flex;background:#fff;border-radius:30px;padding:0;box-shadow:0 0 0 6px rgba(255,255,255,.7)}
-.sr button{padding:10px 24px;border-radius:30px;font-size:14px}
-.sr .go{background:var(--g);color:#fff}
-/* credit */
-.k .amt{font-size:36px;font-weight:600;margin:18px 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.k .amt em{font-style:normal;color:var(--mut)}
-.mand{background:var(--shell);border-radius:20px;padding:16px;margin-top:6px}
-.faces{display:flex;margin-top:14px;flex-wrap:wrap}
-.f{width:42px;height:42px;border-radius:50%;border:3px solid var(--shell);margin-right:-8px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
-.f.more{background:var(--g)}
-.names{font-size:12px;color:var(--mut);margin-top:14px}
-/* table */
-.tbl{overflow-x:auto;margin-top:8px}
-table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
-th{text-align:left;color:var(--mut);font-weight:500;font-size:13px;padding:8px 10px}
-td{padding:11px 10px;border-radius:0}
-tr.row:nth-child(even) td{background:var(--shell)}
-tr.row td:first-child{border-radius:14px 0 0 14px}tr.row td:last-child{border-radius:0 14px 14px 0}
-.nm{display:flex;align-items:center;gap:10px}
-.ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
-.nm small{display:block;color:var(--g);font-size:11px}
-.nm small.n{color:var(--red)}
-.st i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4cd387;margin-right:6px}
-.empty{color:var(--mut);padding:14px 4px;font-size:14px}
-/* modal */
-dialog{border:0;border-radius:24px;padding:24px;width:min(380px,92vw)}
-dialog::backdrop{background:rgba(0,0,0,.35)}
-dialog h3{margin:0 0 14px}
-dialog label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
-dialog input,dialog select{width:100%;padding:11px 14px;border:1px solid #ddd;border-radius:14px;font:inherit}
-dialog .act{display:flex;gap:10px;margin-top:18px}
-dialog .act button{flex:1;padding:12px;border-radius:24px;background:var(--shell)}
-dialog .act .ok{background:var(--g);color:#fff}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--g);outline-offset:2px}
-@media(max-width:1000px){
-  .grid{grid-template-columns:1fr 1fr;grid-template-areas:"a g" "w g" "c c" "k k" "t t"}
-  .hello{margin-left:8px}.rail{display:none}
+.tp{text-align:center;margin-top:8px;font-size:12px;color:var(--mut)}.tp b{display:block;font-size:28px;color:#000;font-weight:600}
+.area{margin:6px -20px 0;height:120px}.area svg{width:100%;height:100%;display:block}
+.sr{display:flex;justify-content:center;margin-top:-18px;position:relative}
+.sr div{display:flex;background:#fff;border-radius:30px;box-shadow:0 0 0 6px rgba(255,255,255,.7)}.sr button{padding:10px 22px;border-radius:30px;font-size:14px}.sr .go{background:var(--g);color:#fff}
+.k .amt{font-size:32px;font-weight:600;margin:16px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mand{background:var(--sh);border-radius:20px;padding:16px}
+.faces{display:flex;margin-top:14px}.f{width:42px;height:42px;border-radius:50%;border:3px solid var(--sh);margin-right:-8px;display:grid;place-items:center;color:#fff;font-weight:700}.f.more{background:var(--g)}
+.nt{font-size:12px;color:var(--mut);margin-top:14px}
+.tbl{overflow-x:auto;margin-top:8px}table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
+th{text-align:left;color:var(--mut);font-weight:500;font-size:13px;padding:8px 10px}td{padding:10px}
+tr.row:nth-child(even) td{background:var(--sh)}tr.row td:first-child{border-radius:14px 0 0 14px}tr.row td:last-child{border-radius:0 14px 14px 0}
+.nm{display:flex;align-items:center;gap:10px}.ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.nm small{display:block;font-size:11px;color:var(--mut)}.st i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4cd387;margin-right:6px}
+.empty{color:var(--mut);padding:18px 6px;font-size:14px}
+.ib{width:32px;height:32px;border-radius:50%;background:var(--sh);margin-left:4px}.ib.d{color:var(--red)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px;align-items:center}
+.sum{display:flex;gap:12px;flex-wrap:wrap}.sum .card{flex:1;min-width:160px;padding:16px}.sum small{color:var(--mut);font-size:13px}.sum b{display:block;font-size:24px;font-weight:600}
+.form label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input.i,select.i,textarea.i{width:100%;padding:11px 14px;border:1px solid #ddd;border-radius:14px;font:inherit;background:#fff}
+dialog{border:0;border-radius:24px;padding:24px;width:min(400px,92vw)}dialog::backdrop{background:rgba(0,0,0,.4)}
+.act{display:flex;gap:10px;margin-top:18px}.act button{flex:1;padding:12px;border-radius:24px;background:var(--sh)}.act .ok{background:var(--g);color:#fff}
+.set{max-width:560px}.set .card{margin-bottom:14px}.btn{padding:11px 20px;border-radius:24px;background:var(--g);color:#fff;margin:4px 6px 4px 0}.btn.l{background:var(--sh);color:#111}.btn.r{background:#fdeae5;color:var(--red)}
+#lock{position:fixed;inset:0;background:var(--dk);display:none;place-items:center;z-index:99;padding:20px}
+#lock .box{background:#fff;border-radius:28px;padding:30px;width:min(360px,100%);text-align:center}
+#lock h2{margin:10px 0 2px}#lock p{color:var(--mut);margin:0 0 16px;font-size:14px}#lock .err{color:var(--red);font-size:13px;height:18px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 20px;border-radius:24px;font-size:14px;z-index:98}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr;grid-template-areas:"a g" "w g" "c c" "k k" "t t"}}
+@media(max-width:760px){
+ body{padding:8px;padding-bottom:90px}.shell{padding:10px;border-radius:22px}.top{border-radius:26px}.brand span{display:none}
+ .nav{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.18);border-radius:26px;justify-content:space-around;z-index:50;padding:6px 4px}
+ .nav a{flex-direction:column;gap:2px;font-size:10px;padding:6px 4px;flex:1;justify-content:center}.nav a i{display:block;font-size:17px}.nav a.on{background:var(--dk);color:#fff;box-shadow:none}
+ .grid{grid-template-columns:1fr;grid-template-areas:"a" "w" "c" "g" "k" "t"}.hello h1{font-size:28px}.bchart{height:230px}
 }
-@media(max-width:640px){
-  body{padding:8px}.shell{padding:10px;border-radius:22px}
-  .grid{grid-template-columns:1fr;grid-template-areas:"a" "w" "c" "g" "k" "t"}
-  .top{flex-wrap:wrap;border-radius:26px}.nav{order:3;width:100%}
-  .hello h1{font-size:30px}.circ{display:none}
-  .bchart{height:230px}
-}
-@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+@media print{body{background:#fff;padding:0}.top,.nav,.tools,.noprint{display:none!important}.shell{box-shadow:none;background:#fff}}
 </style>
 </head>
 <body>
+<div id="lock"><form class="box" id="lf"><div class="logo" style="width:56px;height:56px;margin:0 auto;font-size:24px">R</div>
+<h2>Restaurant Pro</h2><p>Enter password to continue</p>
+<input class="i" id="lp" type="password" placeholder="Password" autocomplete="current-password" style="text-align:center">
+<div class="err" id="le"></div><button class="btn" style="width:100%;margin:6px 0 0">Sign in</button></form></div>
+
 <div class="shell">
-  <header class="top">
-    <div class="brand"><div class="logo">R</div>Restaurant Pro</div>
-    <nav class="nav" id="nav">
-      <button data-m="all" class="on">Dashboard</button>
-      <button data-m="sale">Sales</button>
-      <button data-m="expense">Expenses</button>
-      <button data-m="salary">Salary</button>
-      <button data-m="stock">Stock</button>
-    </nav>
-    <div class="me"><div class="circ">⌕</div><div class="circ">🔔</div><div class="av">A</div></div>
-  </header>
-
-  <div class="hello">
-    <h1>Welcome Back, <span>Aimal</span></h1>
-    <div class="pills">
-      <div class="pill">📅 <select id="range" aria-label="Date range">
-        <option value="today">Today</option><option value="week">Last 7 days</option>
-        <option value="month">This month</option><option value="all">All time</option></select></div>
-      <button class="pill" id="addBtn">＋ Add New Entry</button>
-    </div>
-  </div>
-
-  <div class="body">
-    <aside class="rail">
-      <div><button class="on" title="Dashboard">▦</button><button title="Sales">📈</button><button title="Expenses">👛</button><button title="Stock">☑</button></div>
-      <div><button title="Settings">⚙</button></div>
-    </aside>
-
-    <main class="grid">
-      <section class="card a">
-        <div class="hd"><div><h3>Net Profit</h3><small id="rl">Today</small></div><div class="arrow">↗</div></div>
-        <div class="big">
-          <div><small>Sales − Expenses − Salary</small><div class="amt" id="profit">0</div></div>
-          <div class="row"><span id="bs">Sales 0</span><span id="bc">Costs 0</span></div>
-        </div>
-      </section>
-
-      <section class="card w">
-        <div><small>Weekly Sales</small><b id="wk">0</b></div>
-        <span class="badge" id="wkb">+0%</span>
-      </section>
-
-      <section class="card c">
-        <div class="hd">
-          <div style="display:flex;gap:10px;align-items:center"><div class="arrow">▮▮</div><h3>Sales Overview</h3></div>
-          <div class="seg" id="seg"><button data-v="w" class="on">Weekly</button><button data-v="m">Monthly</button></div>
-        </div>
-        <div class="bchart" id="bchart"></div>
-      </section>
-
-      <section class="card g">
-        <div class="hd"><div><h3>Profit Trend</h3><small>Last 30 days</small></div><div class="arrow">↗</div></div>
-        <div class="big2">Total Profit<b id="tp">0</b></div>
-        <div class="area" id="area"></div>
-        <div class="sr"><div><button class="go" id="goSale">Sale ↑</button><button id="goExp">Expense ↓</button></div></div>
-      </section>
-
-      <section class="card k">
-        <div class="hd"><div class="arrow">▤</div><div style="flex:1;margin-left:4px"><h3>Total Expenses</h3><small id="kl">Costs + salary</small></div></div>
-        <div class="amt"><span id="ex">0</span><span class="badge neg" id="exb">0%</span></div>
-        <div class="mand">
-          <div class="hd"><div><h3 style="font-size:15px">Staff Salary</h3><small>Recent payments</small></div><div class="arrow" style="background:#fff">↗</div></div>
-          <div class="faces" id="faces"></div>
-          <div class="names" id="snames"></div>
-        </div>
-      </section>
-
-      <section class="card t">
-        <div class="hd"><div><h3 id="tt">Payment History</h3><small id="ts">Recent entries</small></div><div class="arrow">↗</div></div>
-        <div class="tbl" id="tbl"></div>
-      </section>
-    </main>
-  </div>
+ <header class="top">
+  <div class="brand"><div class="logo">R</div><span id="bn">Restaurant Pro</span></div>
+  <nav class="nav" id="nav"></nav>
+  <button class="out" id="out">Sign out</button>
+ </header>
+ <main class="pg" id="view"></main>
 </div>
 
-<dialog id="dlg">
-  <h3>Add new entry</h3>
-  <label for="dType">Type</label>
-  <select id="dType"><option value="sales">Sale</option><option value="expenses">Expense</option><option value="salary">Salary</option></select>
-  <label for="dTitle">Details</label><input id="dTitle" placeholder="e.g. Lunch sale, Chicken, Cook – Rahim">
-  <label for="dAmt">Amount</label><input id="dAmt" type="number" min="0" inputmode="decimal">
-  <label for="dDate">Date</label><input id="dDate" type="date">
-  <div class="act"><button id="dCancel">Cancel</button><button class="ok" id="dOk">Save</button></div>
-</dialog>
+<dialog id="dlg"><form class="form" id="df" method="dialog"><h3 id="dt" style="margin:0"></h3><div id="dfields"></div>
+<div class="act"><button type="button" id="dc">Cancel</button><button class="ok" id="dok" type="submit">Save</button></div></form></dialog>
 
 <script>
-/* ---------- DATA ----------
-   Change KEYS / loadData() so they read from where your software already saves data.
-   Records: {date:'YYYY-MM-DD', time:'HH:MM' (optional), title, amount}.  Stock: {name, qty, min, cost}. */
-const KEYS={sales:'rp_sales',expenses:'rp_expenses',salary:'rp_salary',stock:'rp_stock'};
-const read=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
+/* ===== data ===== */
+const $=id=>document.getElementById(id);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
 const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d)};
-function demo(){
-  const sales=[],expenses=[],salary=[],names=['Lunch sale','Dinner sale','Takeaway','Family table'];
-  for(let i=0;i<70;i++){
-    sales.push({date:ago(i),time:'1'+(i%9)+':'+(10+i%50),title:names[i%4],amount:16000+((i*7919)%14000)});
-    expenses.push({date:ago(i),time:'0'+(i%9)+':'+(10+i%50),title:['Chicken','Vegetables','Gas cylinder','Cooking oil'][i%4],amount:5000+((i*4231)%6000)});
-  }
-  salary.push({date:ago(1),title:'Cook – Rahim',amount:25000},{date:ago(3),title:'Waiter – Gul',amount:18000},{date:ago(4),title:'Helper – Zahid',amount:15000},{date:ago(8),title:'Cashier – Nawaz',amount:20000},{date:ago(9),title:'Cook – Bilal',amount:22000});
-  const stock=[{name:'Rice (kg)',qty:40,min:20,cost:310},{name:'Chicken (kg)',qty:6,min:15,cost:560},{name:'Cooking oil (L)',qty:4,min:10,cost:420},{name:'Flour (kg)',qty:55,min:25,cost:120}];
-  return{sales,expenses,salary,stock};
-}
-function loadData(){
-  const d={sales:read(KEYS.sales),expenses:read(KEYS.expenses),salary:read(KEYS.salary),stock:read(KEYS.stock)};
-  return Object.values(d).some(a=>a.length)?d:demo();
-}
-
-/* ---------- HELPERS ---------- */
-const $=id=>document.getElementById(id);
-const rs=n=>'Rs '+Math.round(n).toLocaleString('en-US');
-const sum=a=>a.reduce((s,x)=>s+(+x.amount||0),0);
+const TODAY=iso(new Date());
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let DB;
+try{DB=JSON.parse(localStorage.getItem('rp2'))}catch(e){}
+DB=Object.assign({sales:[],expenses:[],salary:[],stock:[],cfg:{}},DB||{});
+DB.cfg=Object.assign({name:'Restaurant Pro',cur:'Rs',pass:'1234'},DB.cfg);
+const save=()=>{try{localStorage.setItem('rp2',JSON.stringify(DB))}catch(e){toast('Cannot save on this device')}};
+const rs=n=>DB.cfg.cur+' '+Math.round(n).toLocaleString('en-US');
+const sum=a=>a.reduce((s,x)=>s+(+x.amount||0),0);
 const pct=(a,b)=>b?Math.round((a-b)/b*100):(a?100:0);
 const sgn=n=>(n>=0?'+':'')+n+'%';
-const byDay=(arr,from,to)=>arr.filter(x=>x.date>=from&&x.date<=to);
-const colors=['#148553','#3a6ea5','#c98a14','#8a4fbf','#c9482f','#0e8a96'];
-const D0=new Date();
-let state={range:'today',mode:'all',view:'w',sel:null};
+const inR=(a,f,t)=>a.filter(x=>x.date>=f&&x.date<=t);
+const COL=['#148553','#3a6ea5','#c98a14','#8a4fbf','#c9482f','#0e8a96'];
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
 
-function rangeBounds(r){
-  const t=iso(D0);
+/* ===== login ===== */
+function gate(){
+  if(sessionStorage.rpok==='1'){$('lock').style.display='none';return true}
+  $('lock').style.display='grid';$('lp').focus();return false}
+$('lf').onsubmit=e=>{e.preventDefault();
+  if($('lp').value===DB.cfg.pass){sessionStorage.rpok='1';$('lp').value='';gate();route()}
+  else{$('le').textContent='Wrong password'}};
+$('out').onclick=()=>{sessionStorage.removeItem('rpok');location.reload()};
+
+/* ===== nav / router ===== */
+const PAGES=[['dashboard','Dashboard','▦'],['sales','Sales','📈'],['expenses','Expenses','🧾'],['salary','Salary','👥'],['stock','Stock','📦'],['reports','Reports','📊'],['settings','Settings','⚙']];
+$('nav').innerHTML=PAGES.map(p=>`<a href="#${p[0]}" data-p="${p[0]}"><i>${p[2]}</i>${p[1]}</a>`).join('');
+const S={range:'today',view:'w',sel:null,f:{sales:{m:iso(new Date()).slice(0,7),q:''},expenses:{m:iso(new Date()).slice(0,7),q:''},salary:{m:iso(new Date()).slice(0,7),q:''},stock:{q:''}},rm:iso(new Date()).slice(0,7)};
+function route(){
+  if(!gate())return;
+  const h=(location.hash.slice(1)||'dashboard');const p=VIEWS[h]?h:'dashboard';
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+  $('bn').textContent=DB.cfg.name;document.title=DB.cfg.name;
+  $('view').innerHTML=VIEWS[p]();scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ===== dashboard ===== */
+const RN={today:'Today',week:'Last 7 days',month:'This month',all:'All time'};
+function bounds(r){const t=TODAY;
   if(r==='today')return[t,t,ago(1),ago(1)];
   if(r==='week')return[ago(6),t,ago(13),ago(7)];
-  if(r==='month'){const m=t.slice(0,7)+'-01';return[m,t,'0000','0000']}
-  return['0000','9999','0000','0000'];
-}
-const rangeName={today:'Today',week:'Last 7 days',month:'This month',all:'All time'};
-
-/* ---------- RENDER ---------- */
-function render(){
-  const D=loadData(),[f,t,pf,pt]=rangeBounds(state.range);
-  const S=sum(byDay(D.sales,f,t)),E=sum(byDay(D.expenses,f,t)),L=sum(byDay(D.salary,f,t));
-  const P=S-E-L,PS=sum(byDay(D.sales,pf,pt)),PC=sum(byDay(D.expenses,pf,pt))+sum(byDay(D.salary,pf,pt));
-  $('rl').textContent=rangeName[state.range];
-  $('profit').textContent=rs(P);
-  $('bs').textContent='Sales '+rs(S);$('bc').textContent='Costs '+rs(E+L);
-
-  // weekly sales
-  const w=sum(byDay(D.sales,ago(6),iso(D0))),pw=sum(byDay(D.sales,ago(13),ago(7)));
-  $('wk').textContent=rs(w);
-  const wb=$('wkb');wb.textContent=sgn(pct(w,pw));wb.className='badge'+(w<pw?' neg':'');
-
-  // bar chart
+  if(r==='month')return[t.slice(0,7)+'-01',t,'0000','0000'];
+  return['0000','9999','0000','0000']}
+function dash(){
+  const[f,t,pf,pt]=bounds(S.range);
+  const Sa=sum(inR(DB.sales,f,t)),E=sum(inR(DB.expenses,f,t)),L=sum(inR(DB.salary,f,t)),P=Sa-E-L;
+  const PC=sum(inR(DB.expenses,pf,pt))+sum(inR(DB.salary,pf,pt));
+  const w=sum(inR(DB.sales,ago(6),TODAY)),pw=sum(inR(DB.sales,ago(13),ago(7)));
+  const low=DB.stock.filter(x=>+x.qty<=+x.min).length;
   let rows=[];
-  if(state.view==='w'){
-    for(let i=6;i>=0;i--){const k=ago(i),d=new Date(D0);d.setDate(d.getDate()-i);
-      rows.push({l:d.toLocaleDateString('en-GB',{weekday:'short'}),v:sum(D.sales.filter(x=>x.date===k))})}
-  }else{
-    for(let i=5;i>=0;i--){const d=new Date(D0.getFullYear(),D0.getMonth()-i,1),m=iso(d).slice(0,7);
-      rows.push({l:d.toLocaleDateString('en-GB',{month:'short'}),v:sum(D.sales.filter(x=>(x.date||'').startsWith(m)))})}
-  }
-  const max=Math.max(1,...rows.map(r=>r.v)),nice=Math.ceil(max/1000)*1000||1000;
-  if(state.sel==null||state.sel>=rows.length)state.sel=rows.reduce((b,r,i)=>r.v>rows[b].v?i:b,0);
-  let h='<div class="axis">'+[1,.75,.5,.25,0].map(p=>`<span>${p?Math.round(nice*p/1000)+'k':'0'}</span>`).join('')+'</div>';
-  h+=[0,.25,.5,.75,1].map(p=>`<div class="gl" style="top:${p*(100)}%;"></div>`).join('').replace(/top:(\d+(\.\d+)?)%/g,(m,v)=>`top:calc((100% - 26px) * ${v/100})`);
-  h+=rows.map((r,i)=>{const bh=Math.max(r.v/nice*100,5),pr=i?pct(r.v,rows[i-1].v):0;
-    return`<div class="col${i===state.sel?' on':''}" data-i="${i}"><div class="stack">
-      <div class="tip" style="--h:${bh}%"><span class="badge${pr<0?' neg':''}" style="height:auto;padding:3px 10px;color:#fff;display:block">${rs(r.v)} · ${sgn(pr)}</span><i></i></div>
-      <div class="bar" style="height:${bh}%"></div></div><span>${r.l}</span></div>`}).join('');
-  $('bchart').innerHTML=h;
-
-  // area: daily profit, last 30 days, cumulative
-  const pts=[];let cum=0;
-  for(let i=29;i>=0;i--){const k=ago(i);cum+=sum(D.sales.filter(x=>x.date===k))-sum(D.expenses.filter(x=>x.date===k))-sum(D.salary.filter(x=>x.date===k));pts.push(cum)}
-  $('tp').innerHTML=rs(cum);
-  const mn=Math.min(...pts),mx=Math.max(...pts),rg=(mx-mn)||1,W=300,H=110;
-  const xy=pts.map((v,i)=>[i/(pts.length-1)*W,H-8-((v-mn)/rg)*(H-34)]);
-  let d='M'+xy[0][0]+','+xy[0][1];
+  if(S.view==='w')for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);rows.push({l:d.toLocaleDateString('en-GB',{weekday:'short'}),v:sum(DB.sales.filter(x=>x.date===ago(i)))})}
+  else for(let i=5;i>=0;i--){const d=new Date(new Date().getFullYear(),new Date().getMonth()-i,1),m=iso(d).slice(0,7);rows.push({l:d.toLocaleDateString('en-GB',{month:'short'}),v:sum(DB.sales.filter(x=>x.date.startsWith(m)))})}
+  const mx=Math.max(...rows.map(r=>r.v),0),nice=Math.max(Math.ceil(mx/1000)*1000,1000);
+  if(S.sel==null||S.sel>=rows.length)S.sel=rows.reduce((b,r,i)=>r.v>rows[b].v?i:b,0);
+  const bars=rows.map((r,i)=>{const h=Math.max(r.v/nice*100,5),pr=i?pct(r.v,rows[i-1].v):0;
+    return`<div class="col${i===S.sel?' on':''}" data-a="bar" data-i="${i}"><div class="stack"><div class="tip" style="--h:${h}%"><span class="badge${pr<0?' neg':''}">${rs(r.v)} · ${sgn(pr)}</span><i></i></div><div class="bar" style="height:${h}%"></div></div><span>${r.l}</span></div>`}).join('');
+  const axis=[1,.75,.5,.25,0].map(p=>`<span>${p?Math.round(nice*p/1000)+'k':'0'}</span>`).join('');
+  // profit trend
+  const pts=[];let cum=0;for(let i=29;i>=0;i--){const k=ago(i);cum+=sum(DB.sales.filter(x=>x.date===k))-sum(DB.expenses.filter(x=>x.date===k))-sum(DB.salary.filter(x=>x.date===k));pts.push(cum)}
+  const mn=Math.min(...pts),mxp=Math.max(...pts),rg=(mxp-mn)||1,W=300,H=110;
+  const xy=pts.map((v,i)=>[i/29*W,H-8-((v-mn)/rg)*(H-34)]);let d='M'+xy[0][0]+','+xy[0][1];
   for(let i=1;i<xy.length;i++){const[x0,y0]=xy[i-1],[x1,y1]=xy[i],cx=(x0+x1)/2;d+=` C${cx},${y0} ${cx},${y1} ${x1},${y1}`}
-  $('area').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#148553" stop-opacity=".28"/><stop offset="1" stop-color="#148553" stop-opacity="0"/></linearGradient></defs>
-    <path d="${d} L${W},${H} L0,${H} Z" fill="url(#ag)"/><path d="${d}" fill="none" stroke="#148553" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
-
-  // expenses card
-  $('ex').textContent=rs(E+L);
-  const eb=$('exb'),ep=pct(E+L,PC);eb.textContent=sgn(ep);eb.className='badge'+(ep<=0?'':' neg');
-  $('kl').textContent='Costs + salary · '+rangeName[state.range];
-
+  const area=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#148553" stop-opacity=".28"/><stop offset="1" stop-color="#148553" stop-opacity="0"/></linearGradient></defs><path d="${d} L${W},${H} L0,${H} Z" fill="url(#ag)"/><path d="${d}" fill="none" stroke="#148553" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
   // salary faces
-  const sal=[...D.salary].sort((a,b)=>b.date.localeCompare(a.date));
-  const seen=[],uniq=sal.filter(x=>{const n=(x.title||'?');if(seen.includes(n))return false;seen.push(n);return true});
-  $('faces').innerHTML=uniq.slice(0,4).map((x,i)=>`<div class="f" style="background:${colors[i%6]}" title="${esc(x.title)}">${esc((x.title||'?').split('–').pop().trim().charAt(0).toUpperCase())}</div>`).join('')+(uniq.length>4?`<div class="f more">+${uniq.length-4}</div>`:'');
-  $('snames').textContent=uniq.length?'Paid: '+uniq.slice(0,3).map(x=>x.title).join(', '):'No salary entries yet.';
+  const seen=[],emps=[...DB.salary].sort((a,b)=>b.date.localeCompare(a.date)).filter(x=>{if(seen.includes(x.title))return false;seen.push(x.title);return true});
+  const faces=emps.slice(0,4).map((x,i)=>`<div class="f" style="background:${COL[i%6]}" title="${esc(x.title)}">${esc((x.title||'?').charAt(0).toUpperCase())}</div>`).join('')+(emps.length>4?`<div class="f more">+${emps.length-4}</div>`:'');
+  const ep=pct(E+L,PC);
+  return`<div class="hello"><h1>Welcome Back, <span>Aimal</span></h1><div class="pills">
+   ${low?`<a class="pill warn" href="#stock">⚠ ${low} low stock</a>`:''}
+   <div class="pill">📅 <select id="rng" aria-label="Date range">${Object.keys(RN).map(k=>`<option value="${k}"${k===S.range?' selected':''}>${RN[k]}</option>`).join('')}</select></div>
+   <button class="pill dk" data-a="add" data-k="sales">＋ Add Sale</button></div></div>
+  <div class="grid">
+  <section class="card a"><div class="hd"><div><h3>Net Profit</h3><small>${RN[S.range]}</small></div><div class="arrow">↗</div></div>
+   <div class="big"><div><small>Sales − Expenses − Salary</small><div class="amt">${rs(P)}</div></div><div class="row"><span>Sales ${rs(Sa)}</span><span>Costs ${rs(E+L)}</span></div></div></section>
+  <section class="card w"><div><small>Weekly Sales</small><b>${rs(w)}</b></div><span class="badge${w<pw?' neg':''}">${sgn(pct(w,pw))}</span></section>
+  <section class="card c"><div class="hd"><div style="display:flex;gap:10px;align-items:center"><div class="arrow">▮▮</div><h3>Sales Overview</h3></div>
+   <div class="seg"><button data-a="seg" data-v="w" class="${S.view==='w'?'on':''}">Weekly</button><button data-a="seg" data-v="m" class="${S.view==='m'?'on':''}">Monthly</button></div></div>
+   <div class="bchart"><div class="axis">${axis}</div><div class="grids"><i></i><i></i><i></i><i></i><i></i></div>${bars}</div></section>
+  <section class="card g"><div class="hd"><div><h3>Profit Trend</h3><small>Last 30 days</small></div><div class="arrow">↗</div></div>
+   <div class="tp">Total Profit<b>${rs(cum)}</b></div><div class="area">${area}</div>
+   <div class="sr"><div><button class="go" data-a="add" data-k="sales">Sale ↑</button><button data-a="add" data-k="expenses">Expense ↓</button></div></div></section>
+  <section class="card k"><div class="hd"><div class="arrow">▤</div><div style="flex:1;margin-left:4px"><h3>Total Expenses</h3><small>Costs + salary · ${RN[S.range]}</small></div></div>
+   <div class="amt">${rs(E+L)}<span class="badge${ep<=0?'':' neg'}">${sgn(ep)}</span></div>
+   <div class="mand"><div class="hd"><div><h3 style="font-size:15px">Staff Salary</h3><small>Recent payments</small></div><a class="arrow" href="#salary" style="background:#fff;text-decoration:none;color:inherit">↗</a></div>
+   <div class="faces">${faces}</div><div class="nt">${emps.length?'Paid: '+emps.slice(0,3).map(x=>esc(x.title)).join(', '):'No salary entries yet.'}</div></div></section>
+  <section class="card t"><div class="hd"><div><h3>Payment History</h3><small>Recent entries</small></div></div><div class="tbl">${recent()}</div></section></div>`}
+function recent(){
+  const all=[].concat(DB.sales.map(x=>({...x,t:'sale'})),DB.expenses.map(x=>({...x,t:'expense'})),DB.salary.map(x=>({...x,t:'salary'}))).sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||''))).slice(0,6);
+  if(!all.length)return'<div class="empty">No entries yet. Tap “Add Sale” to start.</div>';
+  const L={sale:['Received','var(--g)','+'],expense:['Paid','var(--red)','−'],salary:['Paid','var(--amb)','−']};
+  return`<table><tr><th>Details</th><th>Date</th><th>Time</th><th>Status</th><th>Amount</th></tr>`+all.map(x=>`<tr class="row"><td><div class="nm"><div class="ic" style="background:${L[x.t][1]}">${esc((x.title||x.t).charAt(0).toUpperCase())}</div><div>${esc(x.title||x.t)}<small>${x.t}</small></div></div></td><td>${fd(x.date)}</td><td>${esc(x.time||'—')}</td><td class="st"><i></i>${L[x.t][0]}</td><td>${L[x.t][2]} ${rs(x.amount)}</td></tr>`).join('')+'</table>'}
+const fd=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 
-  renderTable(D,f,t);
-}
+/* ===== list pages ===== */
+const KIND={sales:{t:'Sales',one:'Sale',l:'Details',c:'var(--g)'},expenses:{t:'Expenses',one:'Expense',l:'Expense for',c:'var(--red)'},salary:{t:'Salary',one:'Salary payment',l:'Employee name',c:'var(--amb)'}};
+function listPage(k){
+  const K=KIND[k],F=S.f[k];
+  let a=DB[k].filter(x=>(!F.m||x.date.startsWith(F.m))&&(!F.q||(x.title||'').toLowerCase().includes(F.q.toLowerCase()))).sort((x,y)=>(y.date+(y.time||'')).localeCompare(x.date+(x.time||'')));
+  return`<div class="hello"><h1>${K.t}</h1><div class="pills"><button class="pill dk" data-a="add" data-k="${k}">＋ Add ${K.one}</button></div></div>
+  <div class="sum"><div class="card"><small>Total in period</small><b>${rs(sum(a))}</b></div><div class="card"><small>Entries</small><b>${a.length}</b></div>
+  <div class="card"><small>Average</small><b>${rs(a.length?sum(a)/a.length:0)}</b></div></div>
+  <div class="tools"><div class="pill">📅 <input type="month" id="fm" value="${F.m}"></div><div class="pill">🔍 <input id="fq" placeholder="Search" value="${esc(F.q)}"></div>${F.m?`<button class="pill" data-a="allm">Show all months</button>`:''}</div>
+  <div class="card"><div class="tbl">${a.length?`<table><tr><th>Date</th><th>${K.l}</th><th>Amount</th><th></th></tr>`+a.map(x=>`<tr class="row"><td>${fd(x.date)}<small style="color:var(--mut)"> ${esc(x.time||'')}</small></td><td>${esc(x.title)}</td><td><b>${rs(x.amount)}</b></td><td style="text-align:right;white-space:nowrap"><button class="ib" data-a="edit" data-k="${k}" data-id="${x.id}" title="Edit">✎</button><button class="ib d" data-a="del" data-k="${k}" data-id="${x.id}" title="Delete">🗑</button></td></tr>`).join('')+'</table>':'<div class="empty">Nothing here for this period. Tap “Add” to create the first entry.</div>'}</div></div>`}
+function stockPage(){
+  const q=S.f.stock.q.toLowerCase(),a=DB.stock.filter(x=>!q||x.name.toLowerCase().includes(q)).sort((x,y)=>((+x.qty<=+x.min)?0:1)-((+y.qty<=+y.min)?0:1));
+  const val=DB.stock.reduce((s,x)=>s+x.qty*x.cost,0),low=DB.stock.filter(x=>+x.qty<=+x.min).length;
+  return`<div class="hello"><h1>Stock</h1><div class="pills"><button class="pill dk" data-a="add" data-k="stock">＋ Add Item</button></div></div>
+  <div class="sum"><div class="card"><small>Stock value</small><b>${rs(val)}</b></div><div class="card"><small>Items</small><b>${DB.stock.length}</b></div><div class="card"><small>Low stock</small><b style="color:${low?'var(--red)':'inherit'}">${low}</b></div></div>
+  <div class="tools"><div class="pill">🔍 <input id="fq" placeholder="Search item" value="${esc(S.f.stock.q)}"></div></div>
+  <div class="card"><div class="tbl">${a.length?`<table><tr><th>Item</th><th>Left</th><th>Minimum</th><th>Cost / unit</th><th>Value</th><th>Status</th><th></th></tr>`+a.map((x,i)=>{const lo=+x.qty<=+x.min;
+   return`<tr class="row"><td><div class="nm"><div class="ic" style="background:${COL[i%6]}">${esc(x.name.charAt(0).toUpperCase())}</div>${esc(x.name)}</div></td><td><button class="ib" data-a="adj" data-id="${x.id}" data-d="-1">−</button> <b>${x.qty}</b> ${esc(x.unit||'')} <button class="ib" data-a="adj" data-id="${x.id}" data-d="1">+</button></td><td>${x.min}</td><td>${rs(x.cost)}</td><td>${rs(x.qty*x.cost)}</td><td class="st"><i style="background:${lo?'var(--red)':'#4cd387'}"></i>${lo?'Low':'Good'}</td><td style="text-align:right;white-space:nowrap"><button class="ib" data-a="edit" data-k="stock" data-id="${x.id}">✎</button><button class="ib d" data-a="del" data-k="stock" data-id="${x.id}">🗑</button></td></tr>`}).join('')+'</table>':'<div class="empty">No stock items yet. Tap “Add Item”.</div>'}</div></div>`}
 
-function renderTable(D,f,t){
-  const m=state.mode,T={all:'Payment History',sale:'Sales',expense:'Expenses',salary:'Salary',stock:'Stock'};
-  $('tt').textContent=T[m];
-  if(m==='stock'){
-    $('ts').textContent='Current stock levels';
-    const rows=[...D.stock].sort((a,b)=>((a.qty<=a.min)?0:1)-((b.qty<=b.min)?0:1));
-    $('tbl').innerHTML=rows.length?`<table><tr><th>Item</th><th>Left</th><th>Minimum</th><th>Status</th><th>Value</th></tr>`+rows.map((x,i)=>{const low=+x.qty<=+x.min;
-      return`<tr class="row"><td><div class="nm"><div class="ic" style="background:${colors[i%6]}">${esc((x.name||'?').charAt(0).toUpperCase())}</div>${esc(x.name)}</div></td><td>${x.qty}</td><td>${x.min}</td><td class="st"><i style="background:${low?'#c9482f':'#4cd387'}"></i>${low?'Low':'Good'}</td><td>${rs(x.qty*x.cost)}</td></tr>`}).join('')+'</table>':'<div class="empty">No stock items yet.</div>';
-    return;
-  }
-  $('ts').textContent='Recent entries';
-  let all=[].concat(D.sales.map(x=>({...x,t:'sale'})),D.expenses.map(x=>({...x,t:'expense'})),D.salary.map(x=>({...x,t:'salary'})));
-  if(m!=='all')all=all.filter(x=>x.t===m);
-  all=all.sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||''))).slice(0,6);
-  const lab={sale:['Received','var(--g)','+'],expense:['Paid','#c9482f','−'],salary:['Paid','#c98a14','−']};
-  $('tbl').innerHTML=all.length?`<table><tr><th>Details</th><th>Date</th><th>Time</th><th>Status</th><th>Amount</th></tr>`+all.map(x=>{const L=lab[x.t];
-    return`<tr class="row"><td><div class="nm"><div class="ic" style="background:${L[1]}">${esc((x.title||x.t).charAt(0).toUpperCase())}</div><div>${esc(x.title||x.t)}<small class="${x.t==='sale'?'':'n'}">${x.t[0].toUpperCase()+x.t.slice(1)}</small></div></div></td>
-      <td>${new Date(x.date+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</td><td>${esc(x.time||'—')}</td><td class="st"><i></i>${L[0]}</td><td>${L[2]} ${rs(x.amount)}</td></tr>`}).join('')+'</table>':'<div class="empty">No entries yet. Use “Add New Entry” to add one.</div>';
-}
+/* ===== reports ===== */
+function reports(){
+  const m=S.rm,get=mm=>{const s=sum(DB.sales.filter(x=>x.date.startsWith(mm))),e=sum(DB.expenses.filter(x=>x.date.startsWith(mm))),l=sum(DB.salary.filter(x=>x.date.startsWith(mm)));return{s,e,l,p:s-e-l}};
+  const c=get(m);let hist='';
+  for(let i=5;i>=0;i--){const d=new Date(new Date().getFullYear(),new Date().getMonth()-i,1),mm=iso(d).slice(0,7),r=get(mm);
+    hist+=`<tr class="row"><td>${d.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</td><td>${rs(r.s)}</td><td>${rs(r.e)}</td><td>${rs(r.l)}</td><td style="color:${r.p<0?'var(--red)':'var(--gd)'}"><b>${rs(r.p)}</b></td></tr>`}
+  return`<div class="hello"><h1>Reports</h1><div class="pills noprint"><div class="pill">📅 <input type="month" id="rm" value="${m}"></div><button class="pill dk" data-a="print">🖨 Print</button><button class="pill" data-a="csv">⬇ Export CSV</button></div></div>
+  <div class="grid" style="grid-template-columns:1fr 1.6fr;grid-template-areas:'a t'">
+  <section class="card a"><h3 style="margin:0">${DB.cfg.name}</h3><small style="color:var(--mut)">Summary for ${m}</small>
+  <table style="min-width:0;margin-top:12px"><tr><td>Sales</td><td style="text-align:right"><b>${rs(c.s)}</b></td></tr><tr><td>Expenses</td><td style="text-align:right"><b>${rs(c.e)}</b></td></tr><tr><td>Salary</td><td style="text-align:right"><b>${rs(c.l)}</b></td></tr>
+  <tr><td><b>Net profit / loss</b></td><td style="text-align:right;color:${c.p<0?'var(--red)':'var(--gd)'}"><b>${rs(c.p)}</b></td></tr>
+  <tr><td>Margin</td><td style="text-align:right">${c.s?Math.round(c.p/c.s*100)+'%':'—'}</td></tr></table></section>
+  <section class="card t" style="grid-area:t"><h3 style="margin:0 0 8px">Last 6 months</h3><div class="tbl"><table><tr><th>Month</th><th>Sales</th><th>Expenses</th><th>Salary</th><th>Profit</th></tr>${hist}</table></div></section></div>`}
 
-/* ---------- EVENTS ---------- */
-$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));state.mode=b.dataset.m;render()};
-$('range').onchange=e=>{state.range=e.target.value;render()};
-$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));state.view=b.dataset.v;state.sel=null;render()};
-$('bchart').onclick=e=>{const c=e.target.closest('.col');if(!c)return;state.sel=+c.dataset.i;render()};
+/* ===== settings ===== */
+function settings(){return`<div class="hello"><h1>Settings</h1></div><div class="set">
+ <div class="card form"><h3 style="margin:0">Business</h3><label>Restaurant name</label><input class="i" id="sn" value="${esc(DB.cfg.name)}"><label>Currency label</label><input class="i" id="sc" value="${esc(DB.cfg.cur)}"><label>New password</label><input class="i" id="sp" type="password" placeholder="Leave empty to keep current"><div style="margin-top:14px"><button class="btn" data-a="cfg">Save settings</button></div></div>
+ <div class="card"><h3 style="margin:0 0 6px">Backup</h3><small style="color:var(--mut)">Your data is stored in this browser. Download a backup regularly.</small><div style="margin-top:12px"><button class="btn" data-a="bk">⬇ Download backup</button><label class="btn l" style="display:inline-block;cursor:pointer">⬆ Restore backup<input type="file" id="rf" accept=".json" hidden></label></div></div>
+ <div class="card"><h3 style="margin:0 0 6px">Data</h3><div><button class="btn l" data-a="demo">Load sample data</button><button class="btn r" data-a="wipe">Delete all data</button></div></div>
+ <div class="card"><h3 style="margin:0">About</h3><p style="margin:6px 0 0;color:var(--mut)">${esc(DB.cfg.name)} · Developed by Aimal Khan<br>Phone: 03339237029</p></div></div>`}
 
-const dlg=$('dlg');
-function openDlg(type){$('dType').value=type||'sales';$('dTitle').value='';$('dAmt').value='';$('dDate').value=iso(D0);dlg.showModal()}
-$('addBtn').onclick=()=>openDlg('sales');
-$('goSale').onclick=()=>openDlg('sales');
-$('goExp').onclick=()=>openDlg('expenses');
-$('dCancel').onclick=()=>dlg.close();
-$('dOk').onclick=()=>{
-  const amt=+$('dAmt').value;if(!amt||amt<=0){$('dAmt').focus();return}
-  const k=KEYS[$('dType').value];
-  // first real entry replaces demo data, so copy nothing from demo
-  const list=read(k);const now=new Date();
-  list.push({date:$('dDate').value||iso(now),time:now.toTimeString().slice(0,5),title:$('dTitle').value.trim()||'Entry',amount:amt});
-  try{localStorage.setItem(k,JSON.stringify(list))}catch(e){alert('Could not save on this device.')}
-  dlg.close();render();
+const VIEWS={dashboard:dash,sales:()=>listPage('sales'),expenses:()=>listPage('expenses'),salary:()=>listPage('salary'),stock:stockPage,reports,settings};
+
+/* ===== form dialog ===== */
+let cur=null;
+function openForm(k,id){
+  const x=id?DB[k].find(r=>r.id===id):null;cur={k,id};
+  $('dt').textContent=(id?'Edit ':'Add ')+(k==='stock'?'stock item':KIND[k].one);
+  $('dfields').innerHTML=k==='stock'
+   ?`<label>Item name</label><input class="i" id="f_name" required value="${esc(x?x.name:'')}"><label>Quantity in stock</label><input class="i" id="f_qty" type="number" step="any" min="0" required value="${x?x.qty:''}"><label>Minimum level (low-stock alert)</label><input class="i" id="f_min" type="number" step="any" min="0" value="${x?x.min:0}"><label>Unit (kg, L, pcs)</label><input class="i" id="f_unit" value="${esc(x?x.unit:'kg')}"><label>Cost per unit</label><input class="i" id="f_cost" type="number" step="any" min="0" value="${x?x.cost:0}">`
+   :`<label>${KIND[k].l}</label><input class="i" id="f_title" required value="${esc(x?x.title:'')}"><label>Amount</label><input class="i" id="f_amt" type="number" step="any" min="1" inputmode="decimal" required value="${x?x.amount:''}"><label>Date</label><input class="i" id="f_date" type="date" required value="${x?x.date:TODAY}">`;
+  $('dlg').showModal();setTimeout(()=>($('dfields').querySelector('input')||{}).focus&&$('dfields').querySelector('input').focus(),50)}
+$('dc').onclick=()=>$('dlg').close();
+$('df').onsubmit=e=>{e.preventDefault();const{k,id}=cur;let r;
+  if(k==='stock')r={name:$('f_name').value.trim(),qty:+$('f_qty').value,min:+$('f_min').value||0,unit:$('f_unit').value.trim(),cost:+$('f_cost').value||0};
+  else r={title:$('f_title').value.trim(),amount:+$('f_amt').value,date:$('f_date').value};
+  if(id){Object.assign(DB[k].find(x=>x.id===id),r)}
+  else{if(k!=='stock')r.time=new Date().toTimeString().slice(0,5);DB[k].push({id:uid(),...r})}
+  save();$('dlg').close();route();toast('Saved')};
+
+/* ===== actions ===== */
+const A={
+ add:t=>openForm(t.dataset.k),
+ edit:t=>openForm(t.dataset.k,t.dataset.id),
+ del:t=>{if(confirm('Delete this entry?')){DB[t.dataset.k]=DB[t.dataset.k].filter(x=>x.id!==t.dataset.id);save();route()}},
+ adj:t=>{const x=DB.stock.find(r=>r.id===t.dataset.id);x.qty=Math.max(0,+x.qty+ +t.dataset.d);save();route()},
+ seg:t=>{S.view=t.dataset.v;S.sel=null;route()},
+ bar:t=>{S.sel=+t.dataset.i;route()},
+ allm:()=>{const p=location.hash.slice(1);S.f[p].m='';route()},
+ print:()=>print(),
+ csv:()=>{const rows=[['type','date','time','details','amount']];['sales','expenses','salary'].forEach(k=>DB[k].forEach(x=>rows.push([k,x.date,x.time||'',x.title,x.amount])));
+  dl('entries.csv',rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')},
+ bk:()=>dl('restaurant-pro-backup-'+TODAY+'.json',JSON.stringify(DB),'application/json'),
+ cfg:()=>{DB.cfg.name=$('sn').value.trim()||'Restaurant Pro';DB.cfg.cur=$('sc').value.trim()||'Rs';if($('sp').value)DB.cfg.pass=$('sp').value;save();route();toast('Settings saved')},
+ demo:()=>{if(!confirm('Add sample data? Your existing entries stay.'))return;
+  for(let i=0;i<40;i++){DB.sales.push({id:uid(),date:ago(i),time:'1'+(i%9)+':20',title:['Lunch sale','Dinner sale','Takeaway','Family table'][i%4],amount:16000+((i*7919)%14000)});DB.expenses.push({id:uid(),date:ago(i),time:'09:10',title:['Chicken','Vegetables','Gas cylinder','Cooking oil'][i%4],amount:5000+((i*4231)%6000)})}
+  [['Cook – Rahim',25000],['Waiter – Gul',18000],['Helper – Zahid',15000]].forEach((s,i)=>DB.salary.push({id:uid(),date:ago(i+1),title:s[0],amount:s[1]}));
+  [['Rice',40,20,'kg',310],['Chicken',6,15,'kg',560],['Cooking oil',4,10,'L',420]].forEach(s=>DB.stock.push({id:uid(),name:s[0],qty:s[1],min:s[2],unit:s[3],cost:s[4]}));
+  save();location.hash='dashboard';route()},
+ wipe:()=>{if(confirm('Delete ALL sales, expenses, salary and stock? This cannot be undone.')&&confirm('Are you sure?')){DB.sales=[];DB.expenses=[];DB.salary=[];DB.stock=[];save();route();toast('All data deleted')}}
 };
-render();
+function dl(n,c,m){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:m}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a](t)});
+document.addEventListener('change',e=>{const i=e.target.id,p=location.hash.slice(1)||'dashboard';
+  if(i==='rng'){S.range=e.target.value;route()}
+  else if(i==='fm'){S.f[p].m=e.target.value;route()}
+  else if(i==='rm'){S.rm=e.target.value||S.rm;route()}
+  else if(i==='rf'){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.sales||!d.cfg)throw 0;DB=d;save();route();toast('Backup restored')}catch(x){toast('Invalid backup file')}};r.readAsText(f)}});
+document.addEventListener('input',e=>{if(e.target.id==='fq'){const p=location.hash.slice(1);S.f[p].q=e.target.value;const pos=e.target.selectionStart;route();const n=$('fq');if(n){n.focus();n.setSelectionRange(pos,pos)}}});
+route();
 </script>
 </body>
 </html>
