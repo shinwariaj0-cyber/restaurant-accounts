@@ -1,162 +1,429 @@
+
 <!DOCTYPE html>
-<html lang="ps" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1f3d2b">
+<meta name="theme-color" content="#101827">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>د رستورانت حساب کتاب</title>
+<title>Restaurant Pro | Management System</title>
 <style>
-:root{--ink:#1d2a22;--bg:#f3efe6;--card:#fffdf8;--line:#ddd5c3;--pine:#1f3d2b;--saf:#c8861a;--red:#a8321f;--mut:#6f7a71}
-@media(prefers-color-scheme:dark){:root{--ink:#ece8dc;--bg:#141a16;--card:#1d2620;--line:#324037;--pine:#7fb995;--saf:#e0a23a;--red:#e57a66;--mut:#9aa89e}}
+:root{
+ --bg:#0b1220;
+ --panel:#111c2e;
+ --card:#172438;
+ --line:#293950;
+ --navy:#101827;
+ --gold:#d6a84f;
+ --gold-light:#f0cc7b;
+ --text:#f4f5f7;
+ --muted:#9aa9bd;
+ --red:#f07878;
+ --green:#55c69a;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic",Tahoma,system-ui,sans-serif;font-size:16px;padding-bottom:80px}
-header{background:#1f3d2b;color:#f3efe6;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:center}
-header b{font-size:19px}
-header button{background:none;border:1px solid #f3efe666;color:#f3efe6;border-radius:6px;padding:4px 10px;font:inherit;font-size:14px}
-main{max-width:640px;margin:0 auto;padding:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.grid .card{margin:0}
-.grid small{color:var(--mut);display:block}
-.grid b{font-size:22px}
-.big{grid-column:1/-1;border-color:var(--saf);border-width:2px}
-.big b{font-size:30px}
-.neg{color:var(--red)}
-label{display:block;margin-bottom:10px;font-size:14px;color:var(--mut)}
-input{width:100%;padding:10px;margin-top:4px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
-.p{width:100%;padding:12px;border:0;border-radius:6px;background:var(--pine);color:#fff;font:inherit;font-weight:700}
-@media(prefers-color-scheme:dark){.p{color:#10170f}}
-.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,Arial,system-ui,sans-serif;
+ font-size:15px;padding-bottom:85px;
+}
+header{
+ background:var(--navy);color:white;
+ padding:calc(15px + env(safe-area-inset-top)) 18px 15px;
+ display:flex;justify-content:space-between;align-items:center;
+ border-bottom:1px solid var(--line);
+}
+header b{font-size:20px;letter-spacing:.3px}
+header button{
+ background:transparent;border:1px solid #526078;color:white;
+ border-radius:8px;padding:7px 13px;font:inherit;font-size:13px;
+}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:12px;padding:16px;margin-bottom:15px;
+}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;margin-bottom:15px;
+}
+.grid .card{margin:0;min-width:0}
+.grid small{color:var(--muted);display:block;margin-bottom:8px}
+.grid b{font-size:23px;overflow-wrap:anywhere}
+.big{
+ grid-column:1/-1;border-color:var(--gold);
+ background:linear-gradient(135deg,#1c2c42,#172438);
+}
+.big b{font-size:32px;color:var(--gold-light)}
+.neg{color:var(--red)!important}
+label{
+ display:block;margin-bottom:13px;font-size:13px;
+ color:var(--muted);font-weight:600;
+}
+input{
+ width:100%;padding:12px;margin-top:6px;
+ border:1px solid var(--line);border-radius:8px;
+ background:#0d1727;color:var(--text);
+ font:inherit;font-size:16px;
+}
+.p{
+ width:100%;padding:13px;border:0;border-radius:8px;
+ background:var(--gold);color:#111827;
+ font:inherit;font-weight:800;cursor:pointer;
+}
+.p:active{opacity:.85}
+.row{
+ display:flex;align-items:center;gap:9px;
+ padding:12px 0;border-bottom:1px solid var(--line);
+}
 .row:last-child{border:0}
-.row div{flex:1}
-.row small{display:block;color:var(--mut);font-size:13px}
+.row div{flex:1;min-width:0;overflow-wrap:anywhere}
+.row small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 .row span{font-weight:700;white-space:nowrap}
-.x,.q{border:1px solid var(--line);background:none;color:var(--red);border-radius:6px;width:34px;height:34px;font-size:18px}
-.q{color:var(--pine);font-weight:700}
-h3{margin:0 0 10px;font-size:17px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;padding:12px 2px;border:0;background:none;color:var(--mut);font:inherit;font-size:14px;border-top:3px solid transparent}
-nav button.on{color:var(--pine);border-top-color:var(--saf);font-weight:700}
-#login{max-width:340px;margin:12vh auto;padding:16px}
-#login h1{font-size:24px;margin:0 0 4px}
-#err{color:var(--red);font-size:14px;min-height:20px}
-.empty{color:var(--mut);text-align:center;padding:14px}
-input:focus,button:focus-visible{outline:2px solid var(--saf)}
+.x,.q{
+ border:1px solid var(--line);background:#0d1727;
+ color:var(--red);border-radius:7px;
+ min-width:34px;height:34px;font-size:17px;
+}
+.q{color:var(--gold);font-weight:800}
+h3{margin:0 0 14px;font-size:16px}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ display:flex;background:var(--navy);
+ border-top:1px solid var(--line);
+ padding-bottom:env(safe-area-inset-bottom);
+}
+nav button{
+ flex:1;padding:13px 2px;border:0;background:none;
+ color:var(--muted);font:inherit;font-size:12px;
+ border-top:3px solid transparent;
+}
+nav button.on{
+ color:var(--gold-light);border-top-color:var(--gold);
+ font-weight:800;
+}
+#login{max-width:380px;margin:12vh auto;padding:16px}
+#login h1{font-size:25px;margin:0 0 8px;color:var(--gold-light)}
+#err{color:var(--red);font-size:13px;min-height:20px}
+.empty{color:var(--muted);text-align:center;padding:18px}
+input:focus,button:focus-visible{
+ outline:2px solid var(--gold);outline-offset:2px;
+}
+@media(max-width:380px){
+ main{padding:10px}
+ .grid{gap:8px}
+ .grid b{font-size:19px}
+ nav button{font-size:11px}
+ .card{padding:13px}
+}
 </style>
 </head>
 <body>
+
 <div id="login" hidden>
-  <h1>د رستورانت حساب کتاب</h1>
-  <p style="color:var(--mut);margin-top:0">د ننوتلو لپاره خپل ایمیل او پاسورډ ولیکه.</p>
-  <form id="lf" class="card">
-    <label>ایمیل<input name="e" type="email" dir="ltr" required autocomplete="username"></label>
-    <label>پاسورډ<input name="p" type="password" dir="ltr" required autocomplete="current-password"></label>
-    <div id="err"></div>
-    <button class="p">ننوتل</button>
-  </form>
+ <h1>Restaurant Pro</h1>
+ <p style="color:var(--muted);margin-top:0">Sign in to manage your restaurant.</p>
+ <form id="lf" class="card">
+  <label>Email Address
+   <input name="e" type="email" dir="ltr" required autocomplete="username">
+  </label>
+  <label>Password
+   <input name="p" type="password" dir="ltr" required autocomplete="current-password">
+  </label>
+  <div id="err"></div>
+  <button class="p">Sign In</button>
+ </form>
 </div>
+
 <div id="app" hidden>
-  <header><b>حساب کتاب</b><button id="out">وتل</button></header>
-  <main></main>
-  <nav>
-    <button data-t="home">کورپاڼه</button>
-    <button data-t="sales">پلور</button>
-    <button data-t="expenses">لګښت</button>
-    <button data-t="salary">معاش</button>
-    <button data-t="inventory">ګودام</button>
-  </nav>
+ <header>
+  <b>Restaurant Pro</b>
+  <button id="out">Sign Out</button>
+ </header>
+ <main></main>
+ <nav>
+  <button data-t="home">Dashboard</button>
+  <button data-t="sales">Sales</button>
+  <button data-t="expenses">Expenses</button>
+  <button data-t="salary">Salary</button>
+  <button data-t="inventory">Inventory</button>
+ </nav>
 </div>
+
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,addDoc,deleteDoc,doc,updateDoc,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {
+ getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+ getFirestore,collection,addDoc,deleteDoc,doc,updateDoc,
+ onSnapshot,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const cfg={apiKey:"AIzaSyCnjBRXiEExK5QIy9vuuUg6tvW5q5Imces",authDomain:"restaurant-accounts-4b11e.firebaseapp.com",projectId:"restaurant-accounts-4b11e",storageBucket:"restaurant-accounts-4b11e.firebasestorage.app",messagingSenderId:"108362392828",appId:"1:108362392828:web:2d9fa2a2d201386b6de379"};
-const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+const cfg={
+ apiKey:"AIzaSyCnjBRXiEExK5QIy9vuuUg6tvW5q5Imces",
+ authDomain:"restaurant-accounts-4b11e.firebaseapp.com",
+ projectId:"restaurant-accounts-4b11e",
+ storageBucket:"restaurant-accounts-4b11e.firebasestorage.app",
+ messagingSenderId:"108362392828",
+ appId:"1:108362392828:web:2d9fa2a2d201386b6de379"
+};
+
+const app=initializeApp(cfg);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
 const $=s=>document.querySelector(s);
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"
+}[c]));
 const fmt=n=>Number(n||0).toLocaleString("en");
-const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>new Date(
+ Date.now()-new Date().getTimezoneOffset()*6e4
+).toISOString().slice(0,10);
 
 const T={
- sales:{n:"پلور",f:[["date","نېټه","date"],["title","توضیح","text"],["amount","اندازه (افغانۍ)","number"]]},
- expenses:{n:"لګښت",f:[["date","نېټه","date"],["title","د لګښت توضیح","text"],["amount","اندازه (افغانۍ)","number"]]},
- salary:{n:"معاش",f:[["date","نېټه","date"],["title","د کارکوونکي نوم","text"],["amount","اندازه (افغانۍ)","number"]]},
- inventory:{n:"ګودام",f:[["title","د جنس نوم","text"],["qty","شمېر","number"],["unit","واحد (کیلو، بوجۍ...)","text"]]}
+ sales:{
+  n:"Sales",
+  f:[
+   ["date","Date","date"],
+   ["title","Description","text"],
+   ["amount","Amount","number"]
+  ]
+ },
+ expenses:{
+  n:"Expenses",
+  f:[
+   ["date","Date","date"],
+   ["title","Expense Description","text"],
+   ["amount","Amount","number"]
+  ]
+ },
+ salary:{
+  n:"Salary",
+  f:[
+   ["date","Date","date"],
+   ["title","Employee Name","text"],
+   ["amount","Salary Amount","number"]
+  ]
+ },
+ inventory:{
+  n:"Inventory",
+  f:[
+   ["title","Item Name","text"],
+   ["qty","Quantity","number"],
+   ["unit","Unit (kg, bag, piece...)","text"]
+  ]
+ }
 };
-const D={sales:[],expenses:[],salary:[],inventory:[]};
+
+const D={
+ sales:[],
+ expenses:[],
+ salary:[],
+ inventory:[]
+};
+
 let tab="home",unsubs=[];
 
-const sum=(k,p)=>D[k].filter(p).reduce((a,x)=>a+Number(x.amount||0),0);
+const sum=(k,p)=>D[k]
+ .filter(p)
+ .reduce((a,x)=>a+Number(x.amount||0),0);
 
 function render(){
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.toggle("on",b.dataset.t===tab);
+ });
+
  const m=$("main");
+
  if(tab==="home"){
   const d=today(),mo=d.slice(0,7);
-  const ts=sum("sales",x=>x.date===d),ms=sum("sales",x=>(x.date||"").startsWith(mo));
-  const me=sum("expenses",x=>(x.date||"").startsWith(mo)),sl=sum("salary",x=>(x.date||"").startsWith(mo));
+  const ts=sum("sales",x=>x.date===d);
+  const ms=sum("sales",x=>(x.date||"").startsWith(mo));
+  const me=sum("expenses",x=>(x.date||"").startsWith(mo));
+  const sl=sum("salary",x=>(x.date||"").startsWith(mo));
   const pr=ms-me-sl;
-  m.innerHTML=`<div class="grid">
-   <div class="card big"><small>د دې میاشتې ګټه</small><b class="${pr<0?"neg":""}">${fmt(pr)}</b></div>
-   <div class="card"><small>نننی پلور</small><b>${fmt(ts)}</b></div>
-   <div class="card"><small>د میاشتې پلور</small><b>${fmt(ms)}</b></div>
-   <div class="card"><small>د میاشتې لګښت</small><b>${fmt(me)}</b></div>
-   <div class="card"><small>د میاشتې معاش</small><b>${fmt(sl)}</b></div></div>
-   <p class="empty">ګټه = پلور − لګښت − معاش</p>`;
+
+  m.innerHTML=`
+   <div class="grid">
+    <div class="card big">
+     <small>Monthly Profit</small>
+     <b class="${pr<0?"neg":""}">${fmt(pr)}</b>
+    </div>
+    <div class="card">
+     <small>Today's Sales</small>
+     <b>${fmt(ts)}</b>
+    </div>
+    <div class="card">
+     <small>Monthly Sales</small>
+     <b>${fmt(ms)}</b>
+    </div>
+    <div class="card">
+     <small>Monthly Expenses</small>
+     <b>${fmt(me)}</b>
+    </div>
+    <div class="card">
+     <small>Monthly Salary</small>
+     <b>${fmt(sl)}</b>
+    </div>
+   </div>
+   <p class="empty">Profit = Sales − Expenses − Salary</p>
+  `;
   return;
  }
+
  const t=T[tab],inv=tab==="inventory";
- const form=`<form id="f" class="card"><h3>نوی ثبت: ${t.n}</h3>`+t.f.map(([k,l,ty])=>`<label>${l}<input name="${k}" type="${ty}" ${ty==="number"?'step="any" inputmode="decimal" min="0"':""} ${ty==="date"?`value="${today()}"`:""} required></label>`).join("")+`<button class="p">خوندي کړه</button></form>`;
- const rows=[...D[tab]].sort((a,b)=>inv?(a.title||"").localeCompare(b.title||""):(b.date||"").localeCompare(a.date||""));
+
+ const form=`
+  <form id="f" class="card">
+   <h3>New ${t.n} Entry</h3>
+   ${t.f.map(([k,l,ty])=>`
+    <label>${l}
+     <input name="${k}" type="${ty}"
+      ${ty==="number"?'step="any" inputmode="decimal" min="0"':""}
+      ${ty==="date"?`value="${today()}"`:""}
+      required>
+    </label>
+   `).join("")}
+   <button class="p">Save Entry</button>
+  </form>
+ `;
+
+ const rows=[...D[tab]].sort((a,b)=>
+  inv
+   ?(a.title||"").localeCompare(b.title||"")
+   :(b.date||"").localeCompare(a.date||"")
+ );
+
  let list;
- if(!rows.length) list=`<div class="empty">لا هیڅ ثبت نشته. پورته فورم ډک کړه.</div>`;
- else list=rows.map(x=>inv
-  ?`<div class="row"><div><b>${esc(x.title)}</b><small>${fmt(x.qty)} ${esc(x.unit)}</small></div><button class="q" data-q="${x.id}:1">+</button><button class="q" data-q="${x.id}:-1">−</button><button class="x" data-del="${x.id}">✕</button></div>`
-  :`<div class="row"><div><b>${esc(x.title)}</b><small>${esc(x.date)}</small></div><span>${fmt(x.amount)}</span><button class="x" data-del="${x.id}">✕</button></div>`).join("");
+
+ if(!rows.length){
+  list=`<div class="empty">No records yet. Add your first entry above.</div>`;
+ }else{
+  list=rows.map(x=>inv
+   ?`
+    <div class="row">
+     <div>
+      <b>${esc(x.title)}</b>
+      <small>${fmt(x.qty)} ${esc(x.unit)}</small>
+     </div>
+     <button class="q" data-q="${x.id}:1">+</button>
+     <button class="q" data-q="${x.id}:-1">−</button>
+     <button class="x" data-del="${x.id}">✕</button>
+    </div>
+   `
+   :`
+    <div class="row">
+     <div>
+      <b>${esc(x.title)}</b>
+      <small>${esc(x.date)}</small>
+     </div>
+     <span>${fmt(x.amount)}</span>
+     <button class="x" data-del="${x.id}">✕</button>
+    </div>
+   `
+  ).join("");
+ }
+
  let total="";
- if(!inv){const mo=today().slice(0,7);total=`<h3>د دې میاشتې مجموع: ${fmt(sum(tab,x=>(x.date||"").startsWith(mo)))}</h3>`;}
+ if(!inv){
+  const mo=today().slice(0,7);
+  total=`<h3>Monthly Total: ${fmt(sum(tab,x=>(x.date||"").startsWith(mo)))}</h3>`;
+ }
+
  m.innerHTML=form+`<div class="card">${total}${list}</div>`;
 }
 
 function start(){
- Object.keys(T).forEach(k=>unsubs.push(onSnapshot(collection(db,k),s=>{D[k]=s.docs.map(d=>({id:d.id,...d.data()}));render();},e=>alert("تېروتنه: "+e.message))));
+ Object.keys(T).forEach(k=>{
+  unsubs.push(
+   onSnapshot(collection(db,k),s=>{
+    D[k]=s.docs.map(d=>({id:d.id,...d.data()}));
+    render();
+   },e=>alert("Database error: "+e.message))
+  );
+ });
  render();
 }
-function stop(){unsubs.forEach(u=>u());unsubs=[];}
+
+function stop(){
+ unsubs.forEach(u=>u());
+ unsubs=[];
+}
 
 onAuthStateChanged(auth,u=>{
- $("#login").hidden=!!u;$("#app").hidden=!u;
- if(u)start();else stop();
+ $("#login").hidden=!!u;
+ $("#app").hidden=!u;
+ if(u)start();
+ else stop();
 });
 
 document.addEventListener("submit",async e=>{
  e.preventDefault();
+
  if(e.target.id==="lf"){
-  const f=new FormData(e.target);$("#err").textContent="";
-  try{await signInWithEmailAndPassword(auth,f.get("e"),f.get("p"));}
-  catch{$("#err").textContent="ایمیل یا پاسورډ ناسم دی.";}
+  const f=new FormData(e.target);
+  $("#err").textContent="";
+
+  try{
+   await signInWithEmailAndPassword(auth,f.get("e"),f.get("p"));
+  }catch{
+   $("#err").textContent="Incorrect email or password.";
+  }
   return;
  }
+
  if(e.target.id==="f"){
   const o=Object.fromEntries(new FormData(e.target));
-  ["amount","qty"].forEach(k=>{if(k in o)o[k]=Number(o[k]);});
-  try{await addDoc(collection(db,tab),{...o,created:serverTimestamp()});e.target.reset();}
-  catch(err){alert("خوندي نشو: "+err.message);}
+
+  ["amount","qty"].forEach(k=>{
+   if(k in o)o[k]=Number(o[k]);
+  });
+
+  try{
+   await addDoc(collection(db,tab),{
+    ...o,
+    created:serverTimestamp()
+   });
+   e.target.reset();
+  }catch(err){
+   alert("Could not save: "+err.message);
+  }
  }
 });
 
 document.addEventListener("click",async e=>{
- const b=e.target.closest("button");if(!b)return;
+ const b=e.target.closest("button");
+ if(!b)return;
+
  if(b.id==="out")return signOut(auth);
- if(b.dataset.t){tab=b.dataset.t;render();return;}
+
+ if(b.dataset.t){
+  tab=b.dataset.t;
+  render();
+  return;
+ }
+
  try{
-  if(b.dataset.del&&confirm("دا ثبت حذف شي؟"))await deleteDoc(doc(db,tab,b.dataset.del));
-  if(b.dataset.q){const[id,d]=b.dataset.q.split(":");const it=D.inventory.find(x=>x.id===id);
-   await updateDoc(doc(db,"inventory",id),{qty:Math.max(0,Number(it.qty||0)+Number(d))});}
- }catch(err){alert("تېروتنه: "+err.message);}
+  if(b.dataset.del&&confirm("Are you sure you want to delete this record?")){
+   await deleteDoc(doc(db,tab,b.dataset.del));
+  }
+
+  if(b.dataset.q){
+   const[id,d]=b.dataset.q.split(":");
+   const it=D.inventory.find(x=>x.id===id);
+
+   if(it){
+    await updateDoc(doc(db,"inventory",id),{
+     qty:Math.max(0,Number(it.qty||0)+Number(d))
+    });
+   }
+  }
+ }catch(err){
+  alert("Error: "+err.message);
+ }
 });
 </script>
 </body>
