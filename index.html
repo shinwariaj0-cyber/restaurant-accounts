@@ -1,1 +1,163 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f3d2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>د رستورانت حساب کتاب</title>
+<style>
+:root{--ink:#1d2a22;--bg:#f3efe6;--card:#fffdf8;--line:#ddd5c3;--pine:#1f3d2b;--saf:#c8861a;--red:#a8321f;--mut:#6f7a71}
+@media(prefers-color-scheme:dark){:root{--ink:#ece8dc;--bg:#141a16;--card:#1d2620;--line:#324037;--pine:#7fb995;--saf:#e0a23a;--red:#e57a66;--mut:#9aa89e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic",Tahoma,system-ui,sans-serif;font-size:16px;padding-bottom:80px}
+header{background:#1f3d2b;color:#f3efe6;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:19px}
+header button{background:none;border:1px solid #f3efe666;color:#f3efe6;border-radius:6px;padding:4px 10px;font:inherit;font-size:14px}
+main{max-width:640px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.grid .card{margin:0}
+.grid small{color:var(--mut);display:block}
+.grid b{font-size:22px}
+.big{grid-column:1/-1;border-color:var(--saf);border-width:2px}
+.big b{font-size:30px}
+.neg{color:var(--red)}
+label{display:block;margin-bottom:10px;font-size:14px;color:var(--mut)}
+input{width:100%;padding:10px;margin-top:4px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.p{width:100%;padding:12px;border:0;border-radius:6px;background:var(--pine);color:#fff;font:inherit;font-weight:700}
+@media(prefers-color-scheme:dark){.p{color:#10170f}}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row div{flex:1}
+.row small{display:block;color:var(--mut);font-size:13px}
+.row span{font-weight:700;white-space:nowrap}
+.x,.q{border:1px solid var(--line);background:none;color:var(--red);border-radius:6px;width:34px;height:34px;font-size:18px}
+.q{color:var(--pine);font-weight:700}
+h3{margin:0 0 10px;font-size:17px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:12px 2px;border:0;background:none;color:var(--mut);font:inherit;font-size:14px;border-top:3px solid transparent}
+nav button.on{color:var(--pine);border-top-color:var(--saf);font-weight:700}
+#login{max-width:340px;margin:12vh auto;padding:16px}
+#login h1{font-size:24px;margin:0 0 4px}
+#err{color:var(--red);font-size:14px;min-height:20px}
+.empty{color:var(--mut);text-align:center;padding:14px}
+input:focus,button:focus-visible{outline:2px solid var(--saf)}
+</style>
+</head>
+<body>
+<div id="login" hidden>
+  <h1>د رستورانت حساب کتاب</h1>
+  <p style="color:var(--mut);margin-top:0">د ننوتلو لپاره خپل ایمیل او پاسورډ ولیکه.</p>
+  <form id="lf" class="card">
+    <label>ایمیل<input name="e" type="email" dir="ltr" required autocomplete="username"></label>
+    <label>پاسورډ<input name="p" type="password" dir="ltr" required autocomplete="current-password"></label>
+    <div id="err"></div>
+    <button class="p">ننوتل</button>
+  </form>
+</div>
+<div id="app" hidden>
+  <header><b>حساب کتاب</b><button id="out">وتل</button></header>
+  <main></main>
+  <nav>
+    <button data-t="home">کورپاڼه</button>
+    <button data-t="sales">پلور</button>
+    <button data-t="expenses">لګښت</button>
+    <button data-t="salary">معاش</button>
+    <button data-t="inventory">ګودام</button>
+  </nav>
+</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,addDoc,deleteDoc,doc,updateDoc,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+const cfg={apiKey:"AIzaSyCnjBRXiEExK5QIy9vuuUg6tvW5q5Imces",authDomain:"restaurant-accounts-4b11e.firebaseapp.com",projectId:"restaurant-accounts-4b11e",storageBucket:"restaurant-accounts-4b11e.firebasestorage.app",messagingSenderId:"108362392828",appId:"1:108362392828:web:2d9fa2a2d201386b6de379"};
+const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>Number(n||0).toLocaleString("en");
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+
+const T={
+ sales:{n:"پلور",f:[["date","نېټه","date"],["title","توضیح","text"],["amount","اندازه (افغانۍ)","number"]]},
+ expenses:{n:"لګښت",f:[["date","نېټه","date"],["title","د لګښت توضیح","text"],["amount","اندازه (افغانۍ)","number"]]},
+ salary:{n:"معاش",f:[["date","نېټه","date"],["title","د کارکوونکي نوم","text"],["amount","اندازه (افغانۍ)","number"]]},
+ inventory:{n:"ګودام",f:[["title","د جنس نوم","text"],["qty","شمېر","number"],["unit","واحد (کیلو، بوجۍ...)","text"]]}
+};
+const D={sales:[],expenses:[],salary:[],inventory:[]};
+let tab="home",unsubs=[];
+
+const sum=(k,p)=>D[k].filter(p).reduce((a,x)=>a+Number(x.amount||0),0);
+
+function render(){
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+ const m=$("main");
+ if(tab==="home"){
+  const d=today(),mo=d.slice(0,7);
+  const ts=sum("sales",x=>x.date===d),ms=sum("sales",x=>(x.date||"").startsWith(mo));
+  const me=sum("expenses",x=>(x.date||"").startsWith(mo)),sl=sum("salary",x=>(x.date||"").startsWith(mo));
+  const pr=ms-me-sl;
+  m.innerHTML=`<div class="grid">
+   <div class="card big"><small>د دې میاشتې ګټه</small><b class="${pr<0?"neg":""}">${fmt(pr)}</b></div>
+   <div class="card"><small>نننی پلور</small><b>${fmt(ts)}</b></div>
+   <div class="card"><small>د میاشتې پلور</small><b>${fmt(ms)}</b></div>
+   <div class="card"><small>د میاشتې لګښت</small><b>${fmt(me)}</b></div>
+   <div class="card"><small>د میاشتې معاش</small><b>${fmt(sl)}</b></div></div>
+   <p class="empty">ګټه = پلور − لګښت − معاش</p>`;
+  return;
+ }
+ const t=T[tab],inv=tab==="inventory";
+ const form=`<form id="f" class="card"><h3>نوی ثبت: ${t.n}</h3>`+t.f.map(([k,l,ty])=>`<label>${l}<input name="${k}" type="${ty}" ${ty==="number"?'step="any" inputmode="decimal" min="0"':""} ${ty==="date"?`value="${today()}"`:""} required></label>`).join("")+`<button class="p">خوندي کړه</button></form>`;
+ const rows=[...D[tab]].sort((a,b)=>inv?(a.title||"").localeCompare(b.title||""):(b.date||"").localeCompare(a.date||""));
+ let list;
+ if(!rows.length) list=`<div class="empty">لا هیڅ ثبت نشته. پورته فورم ډک کړه.</div>`;
+ else list=rows.map(x=>inv
+  ?`<div class="row"><div><b>${esc(x.title)}</b><small>${fmt(x.qty)} ${esc(x.unit)}</small></div><button class="q" data-q="${x.id}:1">+</button><button class="q" data-q="${x.id}:-1">−</button><button class="x" data-del="${x.id}">✕</button></div>`
+  :`<div class="row"><div><b>${esc(x.title)}</b><small>${esc(x.date)}</small></div><span>${fmt(x.amount)}</span><button class="x" data-del="${x.id}">✕</button></div>`).join("");
+ let total="";
+ if(!inv){const mo=today().slice(0,7);total=`<h3>د دې میاشتې مجموع: ${fmt(sum(tab,x=>(x.date||"").startsWith(mo)))}</h3>`;}
+ m.innerHTML=form+`<div class="card">${total}${list}</div>`;
+}
+
+function start(){
+ Object.keys(T).forEach(k=>unsubs.push(onSnapshot(collection(db,k),s=>{D[k]=s.docs.map(d=>({id:d.id,...d.data()}));render();},e=>alert("تېروتنه: "+e.message))));
+ render();
+}
+function stop(){unsubs.forEach(u=>u());unsubs=[];}
+
+onAuthStateChanged(auth,u=>{
+ $("#login").hidden=!!u;$("#app").hidden=!u;
+ if(u)start();else stop();
+});
+
+document.addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(e.target.id==="lf"){
+  const f=new FormData(e.target);$("#err").textContent="";
+  try{await signInWithEmailAndPassword(auth,f.get("e"),f.get("p"));}
+  catch{$("#err").textContent="ایمیل یا پاسورډ ناسم دی.";}
+  return;
+ }
+ if(e.target.id==="f"){
+  const o=Object.fromEntries(new FormData(e.target));
+  ["amount","qty"].forEach(k=>{if(k in o)o[k]=Number(o[k]);});
+  try{await addDoc(collection(db,tab),{...o,created:serverTimestamp()});e.target.reset();}
+  catch(err){alert("خوندي نشو: "+err.message);}
+ }
+});
+
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.id==="out")return signOut(auth);
+ if(b.dataset.t){tab=b.dataset.t;render();return;}
+ try{
+  if(b.dataset.del&&confirm("دا ثبت حذف شي؟"))await deleteDoc(doc(db,tab,b.dataset.del));
+  if(b.dataset.q){const[id,d]=b.dataset.q.split(":");const it=D.inventory.find(x=>x.id===id);
+   await updateDoc(doc(db,"inventory",id),{qty:Math.max(0,Number(it.qty||0)+Number(d))});}
+ }catch(err){alert("تېروتنه: "+err.message);}
+});
+</script>
+</body>
+</html>
