@@ -4,179 +4,286 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#123b35">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Restaurant Pro | Management System</title>
+<title>Restaurant Pro | Aimal Khan</title>
 
-.dashboard-title{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;margin-bottom:16px;
-}
-.dashboard-title h2{margin:0;font-size:23px;color:var(--gold-light)}
-.dashboard-title small{color:var(--muted)}
-.stats-grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;margin-bottom:15px;
-}
-.stat-card{
- background:linear-gradient(145deg,#1c2c42,#111c2e);
- border:1px solid #34465e;border-radius:13px;
- padding:16px;min-width:0;
-}
-.stat-card small{display:block;color:#aab8ca;margin-bottom:10px}
-.stat-card strong{font-size:23px;color:#fff;overflow-wrap:anywhere}
-.stat-icon{font-size:21px;margin-bottom:10px}
-.stat-card.gold{border-color:var(--gold)}
-.stat-card.gold strong{color:var(--gold-light)}
-.dashboard-panel{
- background:var(--card);border:1px solid var(--line);
- border-radius:13px;padding:16px;margin-bottom:15px;
-}
-.dashboard-panel h3{color:var(--gold-light)}
-.chart-row{
- display:flex;align-items:center;gap:10px;
- margin:13px 0;font-size:12px;color:var(--muted);
-}
-.chart-row span:first-child{width:35px}
-.chart-track{
- flex:1;height:10px;background:#26364b;
- border-radius:20px;overflow:hidden;
-}
-.chart-fill{
- height:100%;background:var(--gold);
- border-radius:20px;
-}
-.chart-row b{width:65px;text-align:right;color:var(--text)}
-.dash-row{
- display:flex;justify-content:space-between;
- gap:10px;padding:12px 0;
- border-bottom:1px solid var(--line);
-}
-.dash-row:last-child{border:0}
-.dash-row small{display:block;color:var(--muted);margin-top:4px}
-.dash-positive{color:var(--green)}
-.dash-negative{color:var(--red)}
-@media(min-width:600px){
- .stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
- 
- <style>
+<style>
 :root{
- --bg:#0b1220;
- --panel:#111c2e;
- --card:#172438;
- --line:#293950;
- --navy:#101827;
+ --bg:#f2f6fb;
+ --panel:#ffffff;
+ --card:#ffffff;
+ --line:#e1e8ef;
+ --primary:#176b58;
+ --primary-dark:#104b40;
  --gold:#d6a84f;
- --gold-light:#f0cc7b;
- --text:#f4f5f7;
- --muted:#9aa9bd;
- --red:#f07878;
- --green:#55c69a;
+ --gold-light:#f5d78d;
+ --text:#263747;
+ --muted:#78899a;
+ --red:#dc5555;
+ --green:#15966b;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,Arial,system-ui,sans-serif;
- font-size:15px;padding-bottom:85px;
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,system-ui,sans-serif;
+ font-size:15px;
+ padding-bottom:85px;
 }
 header{
- background:var(--navy);color:white;
- padding:calc(15px + env(safe-area-inset-top)) 18px 15px;
- display:flex;justify-content:space-between;align-items:center;
- border-bottom:1px solid var(--line);
+ background:linear-gradient(120deg,#104b40,#21866b);
+ color:white;
+ padding:15px 18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ box-shadow:0 3px 14px #123b3520;
 }
-header b{font-size:20px;letter-spacing:.3px}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ min-width:0;
+}
+.brand img{
+ width:45px;
+ height:45px;
+ border-radius:50%;
+ object-fit:cover;
+ border:2px solid var(--gold-light);
+ background:white;
+}
+.brand b{
+ display:block;
+ font-size:19px;
+}
+.brand small{
+ display:block;
+ color:#d8eee5;
+ font-size:11px;
+ margin-top:4px;
+}
 header button{
- background:transparent;border:1px solid #526078;color:white;
- border-radius:8px;padding:7px 13px;font:inherit;font-size:13px;
+ background:#ffffff20;
+ border:1px solid #ffffff60;
+ color:white;
+ border-radius:8px;
+ padding:8px 11px;
+ font:inherit;
+ font-size:12px;
 }
-main{max-width:760px;margin:0 auto;padding:16px}
+main{
+ max-width:900px;
+ margin:auto;
+ padding:16px;
+}
 .card{
- background:var(--card);border:1px solid var(--line);
- border-radius:12px;padding:16px;margin-bottom:15px;
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:16px;
+ margin-bottom:15px;
+ box-shadow:0 3px 13px #26374708;
 }
 .grid{
- display:grid;grid-template-columns:1fr 1fr;
- gap:12px;margin-bottom:15px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-bottom:15px;
 }
 .grid .card{margin:0;min-width:0}
-.grid small{color:var(--muted);display:block;margin-bottom:8px}
-.grid b{font-size:23px;overflow-wrap:anywhere}
-.big{
- grid-column:1/-1;border-color:var(--gold);
- background:linear-gradient(135deg,#1c2c42,#172438);
+.grid small{
+ color:var(--muted);
+ display:block;
+ margin-bottom:9px;
 }
-.big b{font-size:32px;color:var(--gold-light)}
+.grid b{
+ font-size:23px;
+ overflow-wrap:anywhere;
+}
+.big{
+ grid-column:1/-1;
+ background:linear-gradient(120deg,#176b58,#269b79);
+ border:0;
+}
+.big small,.big b{color:white}
+.big b{font-size:32px}
 .neg{color:var(--red)!important}
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:15px;
+}
+.section-title h2{
+ margin:0;
+ font-size:21px;
+ color:var(--primary-dark);
+}
 label{
- display:block;margin-bottom:13px;font-size:13px;
- color:var(--muted);font-weight:600;
+ display:block;
+ margin-bottom:13px;
+ font-size:13px;
+ color:var(--muted);
+ font-weight:600;
 }
 input{
- width:100%;padding:12px;margin-top:6px;
- border:1px solid var(--line);border-radius:8px;
- background:#0d1727;color:var(--text);
- font:inherit;font-size:16px;
+ width:100%;
+ padding:12px;
+ margin-top:6px;
+ border:1px solid var(--line);
+ border-radius:9px;
+ background:#f8fafc;
+ color:var(--text);
+ font:inherit;
+ font-size:16px;
 }
 .p{
- width:100%;padding:13px;border:0;border-radius:8px;
- background:var(--gold);color:#111827;
- font:inherit;font-weight:800;cursor:pointer;
+ width:100%;
+ padding:13px;
+ border:0;
+ border-radius:9px;
+ background:linear-gradient(120deg,#176b58,#269b79);
+ color:white;
+ font:inherit;
+ font-weight:800;
+ cursor:pointer;
 }
 .p:active{opacity:.85}
 .row{
- display:flex;align-items:center;gap:9px;
- padding:12px 0;border-bottom:1px solid var(--line);
+ display:flex;
+ align-items:center;
+ gap:9px;
+ padding:12px 0;
+ border-bottom:1px solid var(--line);
 }
 .row:last-child{border:0}
-.row div{flex:1;min-width:0;overflow-wrap:anywhere}
-.row small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
-.row span{font-weight:700;white-space:nowrap}
-.x,.q{
- border:1px solid var(--line);background:#0d1727;
- color:var(--red);border-radius:7px;
- min-width:34px;height:34px;font-size:17px;
+.row div{
+ flex:1;
+ min-width:0;
+ overflow-wrap:anywhere;
 }
-.q{color:var(--gold);font-weight:800}
+.row small{
+ display:block;
+ color:var(--muted);
+ font-size:12px;
+ margin-top:4px;
+}
+.row span{
+ font-weight:700;
+ white-space:nowrap;
+}
+.x,.q{
+ border:1px solid var(--line);
+ background:#f8fafc;
+ color:var(--red);
+ border-radius:7px;
+ min-width:34px;
+ height:34px;
+ font-size:17px;
+}
+.q{color:var(--primary);font-weight:800}
 h3{margin:0 0 14px;font-size:16px}
 nav{
- position:fixed;bottom:0;left:0;right:0;
- display:flex;background:var(--navy);
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ display:flex;
+ background:white;
  border-top:1px solid var(--line);
+ box-shadow:0 -3px 15px #26374710;
  padding-bottom:env(safe-area-inset-bottom);
+ z-index:10;
 }
 nav button{
- flex:1;padding:13px 2px;border:0;background:none;
- color:var(--muted);font:inherit;font-size:12px;
+ flex:1;
+ padding:13px 2px;
+ border:0;
+ background:none;
+ color:var(--muted);
+ font:inherit;
+ font-size:12px;
  border-top:3px solid transparent;
 }
 nav button.on{
- color:var(--gold-light);border-top-color:var(--gold);
+ color:var(--primary);
+ border-top-color:var(--gold);
  font-weight:800;
 }
-#login{max-width:380px;margin:12vh auto;padding:16px}
-#login h1{font-size:25px;margin:0 0 8px;color:var(--gold-light)}
-#err{color:var(--red);font-size:13px;min-height:20px}
-.empty{color:var(--muted);text-align:center;padding:18px}
+#login{
+ max-width:400px;
+ margin:12vh auto;
+ padding:16px;
+}
+#login h1{
+ font-size:27px;
+ margin:0 0 8px;
+ color:var(--primary);
+}
+#err{
+ color:var(--red);
+ font-size:13px;
+ min-height:20px;
+}
+.empty{
+ color:var(--muted);
+ text-align:center;
+ padding:18px;
+}
+.ak-developer{
+ display:flex;
+ align-items:center;
+ gap:14px;
+ background:linear-gradient(120deg,#123f37,#197b62);
+ color:white;
+ padding:16px;
+ border-radius:14px;
+ margin:18px 0;
+ box-shadow:0 5px 18px #123b3520;
+}
+.ak-developer img{
+ width:65px;
+ height:65px;
+ border-radius:50%;
+ object-fit:cover;
+ border:3px solid var(--gold-light);
+ background:white;
+}
+.ak-developer b{font-size:16px}
+.ak-developer small{
+ display:block;
+ color:#d8eee5;
+ margin-top:5px;
+}
 input:focus,button:focus-visible{
- outline:2px solid var(--gold);outline-offset:2px;
+ outline:2px solid var(--gold);
+ outline-offset:2px;
+}
+@media(min-width:600px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:380px){
  main{padding:10px}
  .grid{gap:8px}
  .grid b{font-size:19px}
- nav button{font-size:11px}
+ nav button{font-size:10px}
  .card{padding:13px}
+ .brand b{font-size:16px}
 }
 </style>
 </head>
+
 <body>
 
 <div id="login" hidden>
  <h1>Restaurant Pro</h1>
- <p style="color:var(--muted);margin-top:0">Sign in to manage your restaurant.</p>
+ <p style="color:var(--muted)">Sign in to manage your restaurant.</p>
  <form id="lf" class="card">
   <label>Email Address
    <input name="e" type="email" dir="ltr" required autocomplete="username">
@@ -187,31 +294,63 @@ input:focus,button:focus-visible{
   <div id="err"></div>
   <button class="p">Sign In</button>
  </form>
+ <div class="ak-developer">
+  <img src="aimal-khan.jpg" alt="Aimal Khan"
+   onerror="this.style.display='none'">
+  <div>
+   <b>Aimal Khan</b>
+   <small>Software Developer</small>
+  </div>
+ </div>
 </div>
 
 <div id="app" hidden>
  <header>
-  <b>Restaurant Pro</b>
+  <div class="brand">
+   <img src="aimal-khan.jpg" alt="Aimal Khan"
+    onerror="this.style.display='none'">
+   <div>
+    <b>Restaurant Pro</b>
+    <small>Management System | By Aimal Khan</small>
+   </div>
+  </div>
   <button id="out">Sign Out</button>
  </header>
- <main></main>
+
+ <main>
+  <div class="ak-developer">
+   <img src="aimal-khan.jpg" alt="Aimal Khan"
+    onerror="this.style.display='none'">
+   <div>
+    <b>Aimal Khan</b>
+    <small>Founder & Software Developer</small>
+    <small>Restaurant Pro Management System</small>
+   </div>
+  </div>
+  <div id="content"></div>
+ </main>
+
  <nav>
   <button data-t="home">Dashboard</button>
   <button data-t="sales">Sales</button>
   <button data-t="expenses">Expenses</button>
   <button data-t="salary">Salary</button>
-  <button data-t="inventory">Inventory</button>
+  <button data-t="inventory">Stock</button>
  </nav>
 </div>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {initializeApp}
+ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
 import {
- getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
+ getAuth,signInWithEmailAndPassword,
+ onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
 import {
- getFirestore,collection,addDoc,deleteDoc,doc,updateDoc,
- onSnapshot,serverTimestamp
+ getFirestore,collection,addDoc,deleteDoc,
+ doc,updateDoc,onSnapshot,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const cfg={
@@ -228,12 +367,18 @@ const auth=getAuth(app);
 const db=getFirestore(app);
 
 const $=s=>document.querySelector(s);
+
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"
+ "&":"&amp;",
+ "<":"&lt;",
+ ">":"&gt;",
+ '"':"&quot;"
 }[c]));
+
 const fmt=n=>Number(n||0).toLocaleString("en");
+
 const today=()=>new Date(
- Date.now()-new Date().getTimezoneOffset()*6e4
+ Date.now()-new Date().getTimezoneOffset()*60000
 ).toISOString().slice(0,10);
 
 const T={
@@ -278,7 +423,9 @@ const D={
  inventory:[]
 };
 
-let tab="home",unsubs=[];
+let tab="home";
+let unsubs=[];
+let started=false;
 
 const sum=(k,p)=>D[k]
  .filter(p)
@@ -289,10 +436,12 @@ function render(){
   b.classList.toggle("on",b.dataset.t===tab);
  });
 
- const m=$("main");
+ const m=$("#content");
 
  if(tab==="home"){
-  const d=today(),mo=d.slice(0,7);
+  const d=today();
+  const mo=d.slice(0,7);
+
   const ts=sum("sales",x=>x.date===d);
   const ms=sum("sales",x=>(x.date||"").startsWith(mo));
   const me=sum("expenses",x=>(x.date||"").startsWith(mo));
@@ -300,10 +449,14 @@ function render(){
   const pr=ms-me-sl;
 
   m.innerHTML=`
+   <div class="section-title">
+    <h2>Smart Dashboard</h2>
+    <small>${esc(d)}</small>
+   </div>
    <div class="grid">
     <div class="card big">
      <small>Monthly Profit</small>
-     <b class="${pr<0?"neg":""}">${fmt(pr)}</b>
+     <b class="${pr<0?"neg":""}">${fmt(pr)} Rs</b>
     </div>
     <div class="card">
      <small>Today's Sales</small>
@@ -322,14 +475,41 @@ function render(){
      <b>${fmt(sl)}</b>
     </div>
    </div>
-   <p class="empty">Profit = Sales − Expenses − Salary</p>
+   <div class="card">
+    <h3>Monthly Business Summary</h3>
+    <div class="row">
+     <div>Monthly Sales</div>
+     <span>${fmt(ms)} Rs</span>
+    </div>
+    <div class="row">
+     <div>Monthly Expenses</div>
+     <span>${fmt(me)} Rs</span>
+    </div>
+    <div class="row">
+     <div>Monthly Salary</div>
+     <span>${fmt(sl)} Rs</span>
+    </div>
+    <div class="row">
+     <div><b>Net Profit / Loss</b></div>
+     <span class="${pr<0?"neg":"dash-positive"}">${fmt(pr)} Rs</span>
+    </div>
+   </div>
+   <div class="card">
+    <h3>Software Information</h3>
+    <p>Restaurant Pro</p>
+    <p style="color:var(--muted)">Developed by Aimal Khan</p>
+   </div>
   `;
   return;
  }
 
- const t=T[tab],inv=tab==="inventory";
+ const t=T[tab];
+ const inv=tab==="inventory";
 
  const form=`
+  <div class="section-title">
+   <h2>${t.n} Management</h2>
+  </div>
   <form id="f" class="card">
    <h3>New ${t.n} Entry</h3>
    ${t.f.map(([k,l,ty])=>`
@@ -373,7 +553,7 @@ function render(){
       <b>${esc(x.title)}</b>
       <small>${esc(x.date)}</small>
      </div>
-     <span>${fmt(x.amount)}</span>
+     <span>${fmt(x.amount)} Rs</span>
      <button class="x" data-del="${x.id}">✕</button>
     </div>
    `
@@ -381,34 +561,42 @@ function render(){
  }
 
  let total="";
+
  if(!inv){
   const mo=today().slice(0,7);
-  total=`<h3>Monthly Total: ${fmt(sum(tab,x=>(x.date||"").startsWith(mo)))}</h3>`;
+  total=`<h3>Monthly Total: ${fmt(sum(tab,x=>(x.date||"").startsWith(mo)))} Rs</h3>`;
  }
 
  m.innerHTML=form+`<div class="card">${total}${list}</div>`;
 }
 
 function start(){
+ if(started)return;
+ started=true;
+
  Object.keys(T).forEach(k=>{
   unsubs.push(
    onSnapshot(collection(db,k),s=>{
     D[k]=s.docs.map(d=>({id:d.id,...d.data()}));
     render();
-   },e=>alert("Database error: "+e.message))
+   },e=>{
+    console.error(e);
+    alert("Database error: "+e.message);
+   })
   );
  });
- render();
 }
 
 function stop(){
  unsubs.forEach(u=>u());
  unsubs=[];
+ started=false;
 }
 
 onAuthStateChanged(auth,u=>{
  $("#login").hidden=!!u;
  $("#app").hidden=!u;
+
  if(u)start();
  else stop();
 });
@@ -421,9 +609,11 @@ document.addEventListener("submit",async e=>{
   $("#err").textContent="";
 
   try{
-   await signInWithEmailAndPassword(auth,f.get("e"),f.get("p"));
-  }catch{
-   $("#err").textContent="Incorrect email or password.";
+   await signInWithEmailAndPassword(
+    auth,f.get("e"),f.get("p")
+   );
+  }catch(err){
+   $("#err").textContent="Login failed. Check email and password.";
   }
   return;
  }
@@ -451,7 +641,10 @@ document.addEventListener("click",async e=>{
  const b=e.target.closest("button");
  if(!b)return;
 
- if(b.id==="out")return signOut(auth);
+ if(b.id==="out"){
+  await signOut(auth);
+  return;
+ }
 
  if(b.dataset.t){
   tab=b.dataset.t;
@@ -479,5 +672,6 @@ document.addEventListener("click",async e=>{
  }
 });
 </script>
+
 </body>
 </html>
